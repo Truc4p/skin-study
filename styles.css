@@ -1082,6 +1082,16 @@ h3 {
   line-height: 1.7;
 }
 
+.source-data-notice {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border: 1px solid #e6bcbc;
+  border-radius: 8px;
+  background: #fff3f1;
+  color: #884b47;
+  font-size: 10px;
+}
+
 .book-results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1178,6 +1188,116 @@ h3 {
 
 .book-session-link:hover {
   background: var(--green-soft);
+}
+
+.session-learning-resources {
+  margin: 17px 0;
+  padding: 15px;
+  border: 1px solid #e3e9de;
+  border-radius: 9px;
+  background: #f8faf5;
+}
+
+.session-learning-resources h3 {
+  margin: 0 0 10px;
+  font-size: 11px;
+}
+
+.session-resource-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.session-resource-list .learning-resource-card {
+  padding: 11px;
+  background: #fff;
+}
+
+.session-resource-list .learning-resource-card h3 {
+  margin: 8px 0 4px;
+  font-size: 10px;
+}
+
+.session-resource-list .learning-resource-card > p {
+  font-size: 9px;
+}
+
+.session-resource-list .learning-resource-tip,
+.session-resource-list .book-mapped-sessions {
+  display: none;
+}
+
+.learning-resource-section {
+  margin-top: 32px;
+}
+
+.learning-resource-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.learning-resource-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fffefa;
+}
+
+.learning-resource-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #7d897f;
+  font-size: 9px;
+}
+
+.learning-resource-type {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.learning-resource-card h3 {
+  margin: 11px 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.learning-resource-card h3 a {
+  color: var(--green-dark);
+  text-decoration-color: #b7c8b7;
+  text-underline-offset: 3px;
+}
+
+.learning-resource-card h3 a:hover {
+  text-decoration-color: var(--green-dark);
+}
+
+.learning-resource-provider {
+  margin: 0 0 9px;
+  color: #8a938c;
+  font-size: 9px;
+}
+
+.learning-resource-card > p {
+  margin: 7px 0;
+  color: #637067;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.learning-resource-tip {
+  padding-top: 8px;
+  border-top: 1px solid #eff0e9;
+}
+
+.learning-resource-tip strong {
+  color: var(--green-dark);
+}
+
+.learning-resource-card .book-mapped-sessions {
+  margin-top: 11px;
 }
 
 .search-wrap {
@@ -1737,7 +1857,9 @@ h3 {
 
   .track-list,
   .library-results,
-  .book-results {
+  .book-results,
+  .learning-resource-results,
+  .session-resource-list {
     grid-template-columns: 1fr;
   }
 

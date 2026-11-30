@@ -492,6 +492,12 @@ function renderCurriculum() {
   }
   const books = window.SkinStudyBooks?.books;
   if (!Array.isArray(books)) console.error("SkinStudy book source catalog is unavailable.");
+  const learningResources = window.SkinStudyLearningResources;
+  if (!Array.isArray(learningResources)) console.error("SkinStudy learning resources are unavailable.");
+  const sourceDataNotice = [
+    !Array.isArray(books) ? "Không tải được tủ sách. Kiểm tra tệp book-sources.js." : "",
+    !Array.isArray(learningResources) ? "Không tải được học liệu đa phương tiện. Kiểm tra tệp learning-resources.js." : ""
+  ].filter(Boolean).map((message) => `<p class="source-data-notice" role="alert">${escapeHtml(message)}</p>`).join("");
 
   const completedCount = state.completedSessions.length;
   const progress = Math.round((completedCount / course.sessions.length) * 100);
@@ -524,6 +530,8 @@ function renderCurriculum() {
     const bookSynthesis = session.bookSynthesis
       ? `<p class="book-synthesis">${escapeHtml(session.bookSynthesis)}</p>`
       : "";
+    const mappedResources = (learningResources || []).filter((resource) => resource.sessions.includes(index + 1));
+    const sessionResources = renderLearningResourceCards(mappedResources);
 
     return `
       <details class="curriculum-session" id="session-${index + 1}" ${state.openSession === index + 1 ? "open" : ""}>
@@ -565,6 +573,11 @@ function renderCurriculum() {
               ${bookSynthesis}
               <ul class="book-source-list">${bookSources}</ul>
             </section>` : ""}
+          ${mappedResources.length ? `
+            <section class="session-learning-resources">
+              <h3>Học liệu trực quan và bài đọc</h3>
+              <div class="session-resource-list">${sessionResources}</div>
+            </section>` : ""}
           <button class="button ${complete ? "button-secondary" : ""}" type="button" data-session-complete="${sessionId}">
             ${complete ? "Đã hoàn thành · Bỏ đánh dấu" : "Đánh dấu đã học"}
           </button>
@@ -593,6 +606,7 @@ function renderCurriculum() {
         <p>${escapeHtml(course.scopeNotice)}</p>
         <p>${escapeHtml(course.regionalNote)}</p>
       </section>
+      ${sourceDataNotice}
 
       <section class="curriculum-section" aria-labelledby="outcomes-title">
         <div class="section-heading">
@@ -691,6 +705,26 @@ function getFilteredBooks() {
   });
 }
 
+function getFilteredLearningResources() {
+  const resources = window.SkinStudyLearningResources;
+  if (!Array.isArray(resources)) {
+    console.error("SkinStudy learning resources are unavailable.");
+    return [];
+  }
+  const query = state.bookSearch.trim().toLocaleLowerCase("vi");
+  return resources.filter((resource) => {
+    const searchable = [
+      resource.type,
+      resource.title,
+      resource.provider,
+      resource.language,
+      resource.description,
+      resource.studyTip
+    ].join(" ").toLocaleLowerCase("vi");
+    return searchable.includes(query);
+  });
+}
+
 function renderBookSourceCards(items) {
   if (!items.length) return `<div class="empty-state">Chưa tìm thấy sách phù hợp. Hãy thử chủ đề hoặc tên sách khác.</div>`;
   return items.map((book) => {
@@ -717,17 +751,45 @@ function renderBookSourceCards(items) {
   }).join("");
 }
 
+function renderLearningResourceCards(items) {
+  if (!items.length) return `<div class="empty-state">Chưa tìm thấy học liệu phù hợp.</div>`;
+  return items.map((resource) => {
+    const sessions = resource.sessions.map((session) => `
+      <button class="book-session-link" type="button" data-session-link="${session}">Buổi ${String(session).padStart(2, "0")}</button>`).join("");
+    return `
+      <article class="learning-resource-card">
+        <div class="learning-resource-meta">
+          <span class="learning-resource-type">${escapeHtml(resource.type)}</span>
+          <span>${escapeHtml(resource.language)}</span>
+        </div>
+        <h3><a href="${escapeHtml(resource.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(resource.title)} ↗</a></h3>
+        <p class="learning-resource-provider">${escapeHtml(resource.provider)}</p>
+        <p>${escapeHtml(resource.description)}</p>
+        <p class="learning-resource-tip"><strong>Gợi ý học:</strong> ${escapeHtml(resource.studyTip)}</p>
+        <div class="book-mapped-sessions">
+          <h3>Phù hợp với</h3>
+          <div>${sessions}</div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
 function renderBookLibrary() {
   const catalog = window.SkinStudyBooks;
   if (!catalog || !Array.isArray(catalog.books)) {
     console.error("SkinStudy book source catalog is unavailable.");
     return `<section class="page"><h1 class="page-title">Chưa tải được tủ sách</h1><p class="page-intro">Hãy tải lại trang. Nếu lỗi tiếp diễn, kiểm tra tệp book-sources.js.</p></section>`;
   }
+  if (!Array.isArray(window.SkinStudyLearningResources)) {
+    console.error("SkinStudy learning resources are unavailable.");
+    return `<section class="page"><h1 class="page-title">Chưa tải được học liệu</h1><p class="page-intro">Hãy tải lại trang. Nếu lỗi tiếp diễn, kiểm tra tệp learning-resources.js.</p></section>`;
+  }
   const filtered = getFilteredBooks();
+  const filteredResources = getFilteredLearningResources();
   return `
     <div class="page book-library">
       <p class="eyebrow">Tài liệu tham khảo · 9 đầu sách</p>
-      <h1 class="page-title">Tủ sách da liễu</h1>
+      <h1 class="page-title">Tủ sách & học liệu</h1>
       <p class="page-intro">Tra cứu cách từng sách được nối với chủ đề và buổi học. Các ấn bản 2009–2018 là tài liệu nền tảng, không phải hướng dẫn điều trị hiện hành; khuyến nghị được đối chiếu với nguồn y khoa cập nhật trong giáo trình.</p>
       <section class="book-policy" aria-label="Phạm vi sử dụng sách">
         <strong>Nguyên tắc sử dụng nguồn</strong>
@@ -739,6 +801,13 @@ function renderBookLibrary() {
       </label>
       <p class="page-intro book-count" data-book-count aria-live="polite">${filtered.length} / ${catalog.books.length} đầu sách</p>
       <div class="book-results">${renderBookSourceCards(filtered)}</div>
+      <section class="learning-resource-section" aria-labelledby="learning-resources-title">
+        <div class="section-heading">
+          <div><h2 id="learning-resources-title">Video, hình ảnh và bài đọc</h2><p>Nguồn chọn lọc từ AAD, DermNet, OpenStax, CDC và Cochrane. Các liên kết mở trang gốc; SkinStudy không sao chép hoặc nhúng hình/video.</p></div>
+        </div>
+        <p class="page-intro resource-count" data-resource-count aria-live="polite">${filteredResources.length} học liệu · nội dung hiện chủ yếu bằng tiếng Anh</p>
+        <div class="learning-resource-results">${renderLearningResourceCards(filteredResources)}</div>
+      </section>
     </div>`;
 }
 
@@ -758,7 +827,10 @@ function renderLesson() {
     </section>`).join("");
   const bookSources = (lesson.bookSourceIds || []).flatMap((id) => {
     const book = window.SkinStudyBooks?.books?.find((item) => item.id === id);
-    if (!book) return [];
+    if (!book) {
+      console.error(`Lesson book source "${id}" is unavailable.`);
+      return [];
+    }
     return [`<li><button class="book-link" type="button" data-book-link="${escapeHtml(book.id)}">${escapeHtml(book.title)} · ${escapeHtml(book.edition)}, ${book.year}</button></li>`];
   }).join("");
 
@@ -1020,9 +1092,15 @@ function bindViewEvents() {
       const results = viewContainer.querySelector(".book-results");
       const count = viewContainer.querySelector("[data-book-count]");
       const filtered = getFilteredBooks();
+      const filteredResources = getFilteredLearningResources();
       results.innerHTML = renderBookSourceCards(filtered);
       count.textContent = `${filtered.length} / ${window.SkinStudyBooks.books.length} đầu sách`;
+      const resourceResults = viewContainer.querySelector(".learning-resource-results");
+      const resourceCount = viewContainer.querySelector("[data-resource-count]");
+      resourceResults.innerHTML = renderLearningResourceCards(filteredResources);
+      resourceCount.textContent = `${filteredResources.length} học liệu · nội dung hiện chủ yếu bằng tiếng Anh`;
       bindBookSourceButtons(results);
+      bindBookSourceButtons(resourceResults);
     });
   }
 

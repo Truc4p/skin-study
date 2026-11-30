@@ -18,6 +18,7 @@ Then open `http://127.0.0.1:8000`. The server deliberately returns 404 for paths
 - A detailed 14-session advanced curriculum with learning objectives, topics, case-based activities, assessments, and cited references.
 - Searchable lesson library with references and source-type descriptions.
 - Searchable catalog mapping all nine dermatology books to course topics, selected chapters, and sessions.
+- Curated links to anatomy diagrams, dermatologist-made videos, clinical image galleries, and trusted patient-education articles, mapped to relevant course sessions.
 - Short multiple-choice review quiz and spaced-repetition flashcards.
 - Lesson and curriculum-session progress stored in the browser's local storage.
 - Responsive layout and keyboard-focus styling.
@@ -28,6 +29,8 @@ Lessons are educational and do not diagnose conditions, provide personalized tre
 
 References include public education and clinical guidance from the American Academy of Dermatology (AAD), safety information from the U.S. Food and Drug Administration (FDA), infection-control guidance from the Centers for Disease Control and Prevention (CDC), selected systematic reviews, and a mapped bibliography of the nine local books. Book editions range from 2009 to 2018 and are used for background; current recommendations are checked against newer sources.
 
+The visual-learning links point to source pages from OpenStax, DermNet, AAD, CDC, and Cochrane. SkinStudy links to—not copies or embeds—their diagrams, videos, and clinical images. Image galleries are for learning descriptive features only, not self-diagnosis; check the original publisher's reuse terms before reproducing any media.
+
 The app contains bibliographic details and original topic summaries, not copied book text. Do not deploy or upload `dermatology books/`. If publishing the site, deploy only the web app files listed below; the included local server blocks the source-book directory but is not a production hosting control.
 
 ## Project files
@@ -37,4 +40,5 @@ The app contains bibliographic details and original topic summaries, not copied 
 - `app.js` — lessons, search, quiz, flashcard scheduling, and progress persistence.
 - `curriculum.js` — the 14-session syllabus, assessment plan, safety boundaries, and source references.
 - `book-sources.js` — original book-to-topic and book-to-session source map; no full-text content.
+- `learning-resources.js` — curated visual, video, and reading links mapped to course sessions.
 - `server.py` — localhost-only development server that blocks requests to `dermatology books/`.

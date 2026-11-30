@@ -33,6 +33,12 @@ The visual-learning links point to source pages from OpenStax, DermNet, AAD, CDC
 
 The app contains bibliographic details and original topic summaries, not copied book text. Do not deploy or upload `dermatology books/`. If publishing the site, deploy only the web app files listed below; the included local server blocks the source-book directory but is not a production hosting control.
 
+## Optional AI study tutor
+
+The “Gia sư AI” page uses the OpenAI Responses API through the local Python server. To enable it, set `OPENAI_API_KEY` in the server process environment before starting `python3 server.py`; `OPENAI_MODEL` is optional and defaults to `gpt-4.1-mini`. The API key stays on the server and is never placed in browser code. Without a key, the app clearly reports that the tutor is not configured.
+
+The learner must explicitly consent before sending a question. The question, selected course context, and up to six recent chat messages are sent to OpenAI; the app does not save the chat, and requests set `store: false`. Provider-side processing is still subject to OpenAI's current data-use and retention policies. Do not enter personally identifying details, private health information, or images. The tutor is for general study only—it must not diagnose, prescribe, recommend personal treatment, or provide procedural instructions/settings. Use the same-origin local server; opening `index.html` directly does not enable the AI endpoint.
+
 ## Project files
 
 - `index.html` — app shell and navigation.
@@ -41,4 +47,4 @@ The app contains bibliographic details and original topic summaries, not copied 
 - `curriculum.js` — the 14-session syllabus, assessment plan, safety boundaries, and source references.
 - `book-sources.js` — original book-to-topic and book-to-session source map; no full-text content.
 - `learning-resources.js` — curated visual, video, and reading links mapped to course sessions.
-- `server.py` — localhost-only development server that blocks requests to `dermatology books/`.
+- `server.py` — localhost-only development server, source-book path protection, and optional AI proxy.

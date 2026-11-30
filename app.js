@@ -294,6 +294,12 @@ const viewContainer = document.querySelector("#view-container");
 const currentSection = document.querySelector("#current-section");
 const warning = document.querySelector("#storage-warning");
 let state = loadState();
+let studyAssistantStatus = null;
+let studyAssistantStatusRequest = null;
+let studyAssistantMessages = [];
+let studyAssistantConsent = false;
+let studyAssistantPending = false;
+let studyAssistantSession = "";
 
 function loadState() {
   try {
@@ -320,7 +326,7 @@ function loadState() {
       completedSessions: Array.isArray(parsed.completedSessions)
         ? parsed.completedSessions.filter((id) => window.SkinStudyCurriculum.sessions.some((_, index) => id === `session-${index + 1}`))
         : [],
-      view: ["home", "library", "books", "curriculum", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
+      view: ["home", "library", "books", "assistant", "curriculum", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
       lessonId: lessons.some((lesson) => lesson.id === parsed.lessonId) ? parsed.lessonId : null,
       reviewMode: ["cards", "quiz"].includes(parsed.reviewMode) ? parsed.reviewMode : "cards",
       flashcardSchedule
@@ -373,7 +379,7 @@ function render() {
     state.lessonId = null;
   }
 
-  const sectionNames = { home: "Lộ trình", curriculum: "Giáo trình", library: "Thư viện", books: "Tủ sách", review: "Ôn tập", lesson: "Bài học" };
+  const sectionNames = { home: "Lộ trình", curriculum: "Giáo trình", library: "Thư viện", books: "Tủ sách", assistant: "Gia sư AI", review: "Ôn tập", lesson: "Bài học" };
   currentSection.textContent = sectionNames[state.view] || "Lộ trình";
 
   document.querySelectorAll("[data-view]").forEach((button) => {
@@ -386,11 +392,18 @@ function render() {
   if (state.view === "curriculum") viewContainer.innerHTML = renderCurriculum();
   else if (state.view === "library") viewContainer.innerHTML = renderLibrary();
   else if (state.view === "books") viewContainer.innerHTML = renderBookLibrary();
+  else if (state.view === "assistant") viewContainer.innerHTML = renderStudyAssistant();
   else if (state.view === "review") viewContainer.innerHTML = renderReview();
   else if (state.view === "lesson") viewContainer.innerHTML = renderLesson();
   else viewContainer.innerHTML = renderHome();
 
   bindViewEvents();
+  if (state.view === "assistant") {
+    updateAssistantStatusUI();
+    loadAssistantStatus();
+    const assistantLog = viewContainer.querySelector("[data-assistant-log]");
+    if (assistantLog) assistantLog.scrollTop = assistantLog.scrollHeight;
+  }
 }
 
 function renderProgress() {
@@ -811,6 +824,98 @@ function renderBookLibrary() {
     </div>`;
 }
 
+function assistantStatusMessage() {
+  if (!studyAssistantStatus) return "Đang kiểm tra kết nối trợ giảng...";
+  if (studyAssistantStatus.configured) {
+    return `AI đã được cấu hình · ${studyAssistantStatus.model || "mô hình do quản trị viên chọn"}`;
+  }
+  if (studyAssistantStatus.error) return studyAssistantStatus.error;
+  return "AI chưa được cấu hình. Hãy xem README để thiết lập OPENAI_API_KEY trên máy chạy server.";
+}
+
+function renderAssistantMessages() {
+  if (!studyAssistantMessages.length) {
+    return `
+      <div class="assistant-empty">
+        <strong>Bắt đầu bằng một câu hỏi học tập</strong>
+        <p>Ví dụ: yêu cầu giải thích khái niệm, so sánh hai chủ đề hoặc giúp đọc một guideline.</p>
+        <div class="assistant-suggestions">
+          <button type="button" data-assistant-prompt="Giải thích hàng rào bảo vệ da bằng một phép so sánh dễ hiểu.">Giải thích hàng rào da</button>
+          <button type="button" data-assistant-prompt="So sánh rosacea và mụn ở mức kiến thức nền, không chẩn đoán.">So sánh rosacea và mụn</button>
+          <button type="button" data-assistant-prompt="Giúp tôi đọc một guideline: nên kiểm tra những phần nào và vì sao?">Cách đọc guideline</button>
+          <button type="button" data-assistant-prompt="Tóm tắt các điểm chính của buổi học đã chọn.">Tóm tắt buổi học</button>
+        </div>
+      </div>`;
+  }
+
+  return studyAssistantMessages.map((message) => {
+    const isUser = message.role === "user";
+    const references = (message.references || []).map((reference) => `
+      <li><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(reference.label)} ↗</a>
+        <span>${escapeHtml(reference.type || reference.provider || "")}</span></li>`).join("");
+    const safeText = escapeHtml(message.content).replace(/\n/g, "<br>");
+    return `
+      <article class="assistant-message ${isUser ? "assistant-message-user" : "assistant-message-tutor"}">
+        <div class="assistant-message-author">${isUser ? "Bạn" : "Gia sư học tập"}</div>
+        <p class="assistant-message-content">${safeText}</p>
+        ${references ? `<div class="assistant-message-references"><strong>Nguồn học liên quan</strong><ul>${references}</ul></div>` : ""}
+      </article>`;
+  }).join("");
+}
+
+function renderStudyAssistant() {
+  const course = window.SkinStudyCurriculum;
+  if (!course || !Array.isArray(course.sessions)) {
+    console.error("SkinStudy curriculum content is unavailable to the study assistant.");
+    return `<section class="page"><h1 class="page-title">Chưa tải được gia sư học tập</h1><p class="page-intro">Hãy tải lại trang. Nếu lỗi tiếp diễn, kiểm tra tệp curriculum.js.</p></section>`;
+  }
+  const sessionOptions = course.sessions.map((session, index) => `
+    <option value="${index + 1}" ${studyAssistantSession === String(index + 1) ? "selected" : ""}>Buổi ${String(index + 1).padStart(2, "0")} · ${escapeHtml(session.title)}</option>`).join("");
+  return `
+    <div class="page assistant-page">
+      <p class="eyebrow">Trợ giảng học thuật · không phải dịch vụ y tế</p>
+      <h1 class="page-title">Gia sư da liễu AI</h1>
+      <p class="page-intro">Hỏi về khái niệm, đọc nguồn, ôn giáo trình và tư duy bằng chứng. Gia sư hỗ trợ việc học, không chẩn đoán, kê đơn hay đề xuất điều trị cá nhân.</p>
+
+      <section class="assistant-boundary" aria-label="Giới hạn và quyền riêng tư">
+        <strong>Giới hạn an toàn</strong>
+        <p>Không gửi ảnh, triệu chứng cá nhân, tên/địa chỉ, hồ sơ sức khỏe hoặc thông tin nhận dạng. Không dùng cho cấp cứu, chẩn đoán hay quyết định thuốc/thủ thuật. Nếu có vấn đề sức khỏe cá nhân, hãy trao đổi với bác sĩ da liễu hoặc nhân viên y tế phù hợp.</p>
+        <p>Khi đồng ý gửi câu hỏi, nội dung và tối đa 6 tin nhắn gần nhất cùng ngữ cảnh buổi học sẽ được gửi tới OpenAI để tạo câu trả lời. SkinStudy không lưu hội thoại; yêu cầu dùng chế độ không lưu phản hồi (store=false), nhưng việc xử lý vẫn tuân theo chính sách dữ liệu của nhà cung cấp.</p>
+      </section>
+
+      <div class="assistant-status-row">
+        <p role="status" data-assistant-status>${escapeHtml(assistantStatusMessage())}</p>
+        <label class="assistant-session-label" for="assistant-session">Ngữ cảnh học</label>
+        <select id="assistant-session" data-assistant-session>
+          <option value="" ${studyAssistantSession === "" ? "selected" : ""}>Toàn khóa</option>
+          ${sessionOptions}
+        </select>
+      </div>
+
+      <section class="assistant-panel" aria-label="Trò chuyện với gia sư học tập">
+        <div class="assistant-chat-log" data-assistant-log role="log" aria-live="polite" aria-relevant="additions text">
+          ${renderAssistantMessages()}
+          ${studyAssistantPending ? `<p class="assistant-pending" role="status">Đang soạn câu trả lời học tập...</p>` : ""}
+        </div>
+        <form class="assistant-form" data-assistant-form>
+          <label class="assistant-consent">
+            <input type="checkbox" data-assistant-consent ${studyAssistantConsent ? "checked" : ""}>
+            <span>Tôi hiểu câu hỏi và một phần hội thoại sẽ được gửi tới OpenAI; tôi sẽ không nhập thông tin cá nhân hoặc nội dung sức khỏe riêng tư.</span>
+          </label>
+          <label class="assistant-input-label" for="assistant-question">Câu hỏi của bạn</label>
+          <textarea id="assistant-question" data-assistant-input maxlength="1200" rows="3" placeholder="Ví dụ: Giải thích sự khác nhau giữa lớp sừng và hàng rào lipid..." ${studyAssistantPending ? "disabled" : ""}></textarea>
+          <div class="assistant-form-actions">
+            <span>Chỉ văn bản · tối đa 1.200 ký tự · không lưu lịch sử sau khi tải lại</span>
+            <div>
+              <button class="button button-secondary" type="button" data-assistant-clear ${studyAssistantMessages.length ? "" : "disabled"}>Xóa hội thoại</button>
+              <button class="button" type="submit" data-assistant-send ${!studyAssistantConsent || studyAssistantPending || studyAssistantStatus?.configured !== true ? "disabled" : ""}>Gửi câu hỏi</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>`;
+}
+
 function renderLesson() {
   const lesson = lessons.find((item) => item.id === state.lessonId);
   if (!lesson) {
@@ -868,6 +973,150 @@ function renderLesson() {
 
 function renderReview() {
   return state.reviewMode === "quiz" ? renderQuiz() : renderFlashcards();
+}
+
+function getAssistantContext(sessionNumber) {
+  const course = window.SkinStudyCurriculum;
+  const resources = window.SkinStudyLearningResources || [];
+  const session = Number.isInteger(sessionNumber) ? course.sessions[sessionNumber - 1] : null;
+  if (session) {
+    return JSON.stringify({
+      course: course.title,
+      session: {
+        title: session.title,
+        focus: session.focus,
+        bookSynthesis: session.bookSynthesis,
+        topics: session.topics,
+        references: session.sources.map(({ label, type, url }) => ({ label, type, url }))
+      },
+      relatedLearningResources: resources
+        .filter((resource) => resource.sessions.includes(sessionNumber))
+        .map(({ title, provider, description, url }) => ({ title, provider, description, url }))
+    });
+  }
+  return JSON.stringify({
+    course: course.title,
+    studyScope: "General education, evidence literacy, and safe referral boundaries.",
+    sessions: course.sessions.map(({ title, focus, bookSynthesis }) => ({ title, focus, bookSynthesis })),
+    learningResources: resources.map(({ title, provider, description, url }) => ({ title, provider, description, url }))
+  });
+}
+
+function getAssistantReferences(sessionNumber) {
+  const course = window.SkinStudyCurriculum;
+  const resources = window.SkinStudyLearningResources || [];
+  const session = Number.isInteger(sessionNumber) ? course.sessions[sessionNumber - 1] : null;
+  const references = session
+    ? [
+        ...session.sources.map(({ label, type, url }) => ({ label, type, url })),
+        ...resources
+          .filter((resource) => resource.sessions.includes(sessionNumber))
+          .map(({ title, provider, type, url }) => ({ label: title, type: `${provider} · ${type}`, url }))
+      ]
+    : resources.slice(0, 5).map(({ title, provider, type, url }) => ({ label: title, type: `${provider} · ${type}`, url }));
+  return [...new Map(references.filter((reference) => reference.url).map((reference) => [reference.url, reference])).values()];
+}
+
+function updateAssistantStatusUI() {
+  const status = viewContainer.querySelector("[data-assistant-status]");
+  if (status) status.textContent = assistantStatusMessage();
+  const sendButton = viewContainer.querySelector("[data-assistant-send]");
+  if (sendButton) {
+    sendButton.disabled = !studyAssistantConsent || studyAssistantPending || studyAssistantStatus?.configured !== true;
+  }
+  const clearButton = viewContainer.querySelector("[data-assistant-clear]");
+  if (clearButton) clearButton.disabled = studyAssistantPending || !studyAssistantMessages.length;
+  const input = viewContainer.querySelector("[data-assistant-input]");
+  if (input) input.disabled = studyAssistantPending;
+}
+
+function loadAssistantStatus() {
+  if (studyAssistantStatus || studyAssistantStatusRequest) return;
+  studyAssistantStatusRequest = fetch("/api/study-assistant/status", { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`Status endpoint returned HTTP ${response.status}.`);
+      return response.json();
+    })
+    .then((status) => {
+      if (!status || typeof status.configured !== "boolean") {
+        throw new TypeError("Assistant status response has an unexpected format.");
+      }
+      studyAssistantStatus = status;
+    })
+    .catch((error) => {
+      console.error("Could not check the SkinStudy AI assistant configuration.", error);
+      studyAssistantStatus = {
+        configured: false,
+        error: "Không kết nối được máy chủ gia sư. Hãy chạy SkinStudy bằng python3 server.py."
+      };
+    })
+    .finally(() => {
+      studyAssistantStatusRequest = null;
+      updateAssistantStatusUI();
+    });
+}
+
+async function sendStudyAssistantQuestion() {
+  const input = viewContainer.querySelector("[data-assistant-input]");
+  if (!input) {
+    console.error("The SkinStudy AI assistant input is unavailable.");
+    return;
+  }
+  const question = input.value.trim();
+  if (!question) return;
+  if (question.length > 1_200) {
+    console.error("The SkinStudy AI assistant question exceeds the character limit.");
+    return;
+  }
+  if (!studyAssistantConsent || studyAssistantStatus?.configured !== true || studyAssistantPending) return;
+
+  const selectedSession = studyAssistantSession ? Number(studyAssistantSession) : null;
+  const history = studyAssistantMessages.slice(-6).map(({ role, content }) => ({
+    role,
+    content: content.slice(-1_000)
+  }));
+  studyAssistantMessages.push({ role: "user", content: question });
+  studyAssistantPending = true;
+  render();
+
+  try {
+    const response = await fetch("/api/study-assistant", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Study-Assistant-Consent": "true"
+      },
+      body: JSON.stringify({
+        question,
+        context: getAssistantContext(selectedSession),
+        history
+      })
+    });
+    let result;
+    try {
+      result = await response.json();
+    } catch (error) {
+      throw new Error("The assistant server returned an invalid response.", { cause: error });
+    }
+    if (!response.ok) throw new Error(result.error || `The assistant server returned HTTP ${response.status}.`);
+    if (typeof result.answer !== "string" || !result.answer.trim()) {
+      throw new TypeError("The assistant server returned no answer.");
+    }
+    studyAssistantMessages.push({
+      role: "assistant",
+      content: result.answer.trim(),
+      references: getAssistantReferences(selectedSession)
+    });
+  } catch (error) {
+    console.error("Could not get a SkinStudy AI tutor response.", error);
+    studyAssistantMessages.push({
+      role: "assistant",
+      content: `Không gửi được câu hỏi: ${error.message}`
+    });
+  } finally {
+    studyAssistantPending = false;
+    render();
+  }
 }
 
 function renderReviewModes() {
@@ -1103,6 +1352,49 @@ function bindViewEvents() {
       bindBookSourceButtons(resourceResults);
     });
   }
+
+  const assistantConsent = viewContainer.querySelector("[data-assistant-consent]");
+  if (assistantConsent) {
+    assistantConsent.addEventListener("change", (event) => {
+      studyAssistantConsent = event.target.checked;
+      updateAssistantStatusUI();
+    });
+  }
+
+  const assistantSession = viewContainer.querySelector("[data-assistant-session]");
+  if (assistantSession) {
+    assistantSession.addEventListener("change", (event) => {
+      studyAssistantSession = event.target.value;
+    });
+  }
+
+  const assistantForm = viewContainer.querySelector("[data-assistant-form]");
+  if (assistantForm) {
+    assistantForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendStudyAssistantQuestion();
+    });
+  }
+
+  const assistantClear = viewContainer.querySelector("[data-assistant-clear]");
+  if (assistantClear) {
+    assistantClear.addEventListener("click", () => {
+      studyAssistantMessages = [];
+      render();
+    });
+  }
+
+  viewContainer.querySelectorAll("[data-assistant-prompt]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = viewContainer.querySelector("[data-assistant-input]");
+      if (!input) {
+        console.error("The SkinStudy AI assistant input is unavailable.");
+        return;
+      }
+      input.value = button.dataset.assistantPrompt;
+      input.focus();
+    });
+  });
 
   viewContainer.querySelectorAll("[data-answer]").forEach((button) => {
     button.addEventListener("click", () => {

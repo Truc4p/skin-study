@@ -1,6 +1,7 @@
 const lessons = [
   {
     id: "skin-basics",
+    bookSourceIds: ["draelos-products", "textbook-cosmetic", "principles-practice", "fitzpatrick", "skin-care-beyond-basics", "art-skin-health"],
     category: "Nền tảng",
     level: "Cơ bản",
     duration: "6 phút",
@@ -36,6 +37,7 @@ const lessons = [
   },
   {
     id: "routine-basics",
+    bookSourceIds: ["cosmeceuticals", "draelos-products", "problem-based-cosmetics"],
     category: "Nền tảng",
     level: "Cơ bản",
     duration: "5 phút",
@@ -71,6 +73,7 @@ const lessons = [
   },
   {
     id: "acne-and-evidence",
+    bookSourceIds: ["cosmeceuticals", "principles-practice", "problem-based-cosmetics", "textbook-cosmetic"],
     category: "Chăm sóc tình trạng thường gặp",
     level: "Trung cấp",
     duration: "7 phút",
@@ -105,6 +108,7 @@ const lessons = [
   },
   {
     id: "sun-protection",
+    bookSourceIds: ["principles-practice", "problem-based-cosmetics", "draelos-products", "fitzpatrick"],
     category: "Chăm sóc tình trạng thường gặp",
     level: "Trung cấp",
     duration: "6 phút",
@@ -139,6 +143,7 @@ const lessons = [
   },
   {
     id: "research-literacy",
+    bookSourceIds: ["fitzpatrick", "draelos-products", "textbook-cosmetic"],
     category: "Nghiên cứu & tư duy phản biện",
     level: "Nâng cao",
     duration: "8 phút",
@@ -273,6 +278,8 @@ const emptyState = () => ({
   view: "home",
   lessonId: null,
   search: "",
+  bookSearch: "",
+  openSession: null,
   reviewMode: "cards",
   flashcardId: null,
   flashcardFlipped: false,
@@ -313,7 +320,7 @@ function loadState() {
       completedSessions: Array.isArray(parsed.completedSessions)
         ? parsed.completedSessions.filter((id) => window.SkinStudyCurriculum.sessions.some((_, index) => id === `session-${index + 1}`))
         : [],
-      view: ["home", "library", "curriculum", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
+      view: ["home", "library", "books", "curriculum", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
       lessonId: lessons.some((lesson) => lesson.id === parsed.lessonId) ? parsed.lessonId : null,
       reviewMode: ["cards", "quiz"].includes(parsed.reviewMode) ? parsed.reviewMode : "cards",
       flashcardSchedule
@@ -366,7 +373,7 @@ function render() {
     state.lessonId = null;
   }
 
-  const sectionNames = { home: "Lộ trình", curriculum: "Giáo trình", library: "Thư viện", review: "Ôn tập", lesson: "Bài học" };
+  const sectionNames = { home: "Lộ trình", curriculum: "Giáo trình", library: "Thư viện", books: "Tủ sách", review: "Ôn tập", lesson: "Bài học" };
   currentSection.textContent = sectionNames[state.view] || "Lộ trình";
 
   document.querySelectorAll("[data-view]").forEach((button) => {
@@ -378,6 +385,7 @@ function render() {
 
   if (state.view === "curriculum") viewContainer.innerHTML = renderCurriculum();
   else if (state.view === "library") viewContainer.innerHTML = renderLibrary();
+  else if (state.view === "books") viewContainer.innerHTML = renderBookLibrary();
   else if (state.view === "review") viewContainer.innerHTML = renderReview();
   else if (state.view === "lesson") viewContainer.innerHTML = renderLesson();
   else viewContainer.innerHTML = renderHome();
@@ -482,6 +490,8 @@ function renderCurriculum() {
     console.error("SkinStudy curriculum content is unavailable.");
     return `<section class="page"><h1 class="page-title">Chưa tải được giáo trình</h1><p class="page-intro">Hãy tải lại trang. Nếu lỗi tiếp diễn, kiểm tra tệp curriculum.js.</p></section>`;
   }
+  const books = window.SkinStudyBooks?.books;
+  if (!Array.isArray(books)) console.error("SkinStudy book source catalog is unavailable.");
 
   const completedCount = state.completedSessions.length;
   const progress = Math.round((completedCount / course.sessions.length) * 100);
@@ -502,9 +512,21 @@ function renderCurriculum() {
         <a class="source-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>
         <span class="source-type">${escapeHtml(source.type)}</span>
       </li>`).join("");
+    const mappedBooks = (books || []).flatMap((book) => {
+      const mapping = book.curriculumMap.find((item) => item.session === index + 1);
+      return mapping ? [{ book, mapping }] : [];
+    });
+    const bookSources = mappedBooks.map(({ book, mapping }) => `
+      <li>
+        <button class="book-link" type="button" data-book-link="${escapeHtml(book.id)}">${escapeHtml(book.title)} · ${escapeHtml(book.edition)}, ${book.year}</button>
+        <span class="source-type">${mapping.references.map(escapeHtml).join(" ")}</span>
+      </li>`).join("");
+    const bookSynthesis = session.bookSynthesis
+      ? `<p class="book-synthesis">${escapeHtml(session.bookSynthesis)}</p>`
+      : "";
 
     return `
-      <details class="curriculum-session">
+      <details class="curriculum-session" id="session-${index + 1}" ${state.openSession === index + 1 ? "open" : ""}>
         <summary>
           <span class="session-number">Buổi ${String(index + 1).padStart(2, "0")}</span>
           <span class="session-title">${escapeHtml(session.title)}</span>
@@ -537,6 +559,12 @@ function renderCurriculum() {
             <h3>Nguồn tham khảo</h3>
             <ul class="source-list">${sources}</ul>
           </section>
+          ${mappedBooks.length ? `
+            <section class="session-book-sources">
+              <h3>Sách nền tảng được đối chiếu</h3>
+              ${bookSynthesis}
+              <ul class="book-source-list">${bookSources}</ul>
+            </section>` : ""}
           <button class="button ${complete ? "button-secondary" : ""}" type="button" data-session-complete="${sessionId}">
             ${complete ? "Đã hoàn thành · Bỏ đánh dấu" : "Đánh dấu đã học"}
           </button>
@@ -641,6 +669,79 @@ function renderLibrary() {
     </div>`;
 }
 
+function getFilteredBooks() {
+  const books = window.SkinStudyBooks?.books;
+  if (!Array.isArray(books)) {
+    console.error("SkinStudy book source catalog is unavailable.");
+    return [];
+  }
+  const query = state.bookSearch.trim().toLocaleLowerCase("vi");
+  return books.filter((book) => {
+    const searchable = [
+      book.title,
+      book.edition,
+      book.year,
+      book.filename,
+      book.note,
+      ...book.topics,
+      ...book.chapters,
+      ...book.curriculumMap.flatMap((mapping) => mapping.references)
+    ].join(" ").toLocaleLowerCase("vi");
+    return searchable.includes(query);
+  });
+}
+
+function renderBookSourceCards(items) {
+  if (!items.length) return `<div class="empty-state">Chưa tìm thấy sách phù hợp. Hãy thử chủ đề hoặc tên sách khác.</div>`;
+  return items.map((book) => {
+    const sessions = book.curriculumMap.map(({ session }) => `
+      <button class="book-session-link" type="button" data-session-link="${session}">Buổi ${String(session).padStart(2, "0")}</button>`).join("");
+    const chapters = book.chapters.map((chapter) => `<li>${escapeHtml(chapter)}</li>`).join("");
+    const topics = book.topics.map((topic) => `<span class="book-topic">${escapeHtml(topic)}</span>`).join("");
+    return `
+      <article class="book-card">
+        <div class="book-card-meta"><span>${escapeHtml(book.edition)}</span><span>${book.year}</span></div>
+        <h2>${escapeHtml(book.title)}</h2>
+        <p class="book-file">${escapeHtml(book.filename)}</p>
+        <div class="book-topics">${topics}</div>
+        <section class="book-chapters">
+          <h3>Chủ đề và chương tham khảo</h3>
+          <ul>${chapters}</ul>
+        </section>
+        <p class="book-note">${escapeHtml(book.note)}</p>
+        <div class="book-mapped-sessions">
+          <h3>Được đối chiếu trong giáo trình</h3>
+          <div>${sessions}</div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderBookLibrary() {
+  const catalog = window.SkinStudyBooks;
+  if (!catalog || !Array.isArray(catalog.books)) {
+    console.error("SkinStudy book source catalog is unavailable.");
+    return `<section class="page"><h1 class="page-title">Chưa tải được tủ sách</h1><p class="page-intro">Hãy tải lại trang. Nếu lỗi tiếp diễn, kiểm tra tệp book-sources.js.</p></section>`;
+  }
+  const filtered = getFilteredBooks();
+  return `
+    <div class="page book-library">
+      <p class="eyebrow">Tài liệu tham khảo · 9 đầu sách</p>
+      <h1 class="page-title">Tủ sách da liễu</h1>
+      <p class="page-intro">Tra cứu cách từng sách được nối với chủ đề và buổi học. Các ấn bản 2009–2018 là tài liệu nền tảng, không phải hướng dẫn điều trị hiện hành; khuyến nghị được đối chiếu với nguồn y khoa cập nhật trong giáo trình.</p>
+      <section class="book-policy" aria-label="Phạm vi sử dụng sách">
+        <strong>Nguyên tắc sử dụng nguồn</strong>
+        <p>${escapeHtml(catalog.policy)}</p>
+        <p>Tủ sách chỉ hiển thị thông tin thư mục và bản đồ chương/chủ đề. Tệp sách gốc không được nhúng hoặc cung cấp qua ứng dụng web.</p>
+      </section>
+      <label class="search-wrap">
+        <input class="search-input" type="search" data-book-search value="${escapeHtml(state.bookSearch)}" placeholder="Tìm “mụn”, “hàng rào”, “laser”..." aria-label="Tìm sách và chủ đề">
+      </label>
+      <p class="page-intro book-count" data-book-count aria-live="polite">${filtered.length} / ${catalog.books.length} đầu sách</p>
+      <div class="book-results">${renderBookSourceCards(filtered)}</div>
+    </div>`;
+}
+
 function renderLesson() {
   const lesson = lessons.find((item) => item.id === state.lessonId);
   if (!lesson) {
@@ -655,6 +756,11 @@ function renderLesson() {
       ${section.paragraphs ? section.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("") : ""}
       ${section.bullets ? `<ul>${section.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul>` : ""}
     </section>`).join("");
+  const bookSources = (lesson.bookSourceIds || []).flatMap((id) => {
+    const book = window.SkinStudyBooks?.books?.find((item) => item.id === id);
+    if (!book) return [];
+    return [`<li><button class="book-link" type="button" data-book-link="${escapeHtml(book.id)}">${escapeHtml(book.title)} · ${escapeHtml(book.edition)}, ${book.year}</button></li>`];
+  }).join("");
 
   return `
     <div class="page">
@@ -676,6 +782,7 @@ function renderLesson() {
               <span class="source-type">${lesson.sourceType}</span>
             </li>
           </ul>
+          ${bookSources ? `<h2>Sách nền tảng</h2><ul class="book-source-list">${bookSources}</ul>` : ""}
           <div class="lesson-status">
             <p>${state.completed.includes(lesson.id) ? "Bài học đã được đánh dấu hoàn thành." : "Đánh dấu hoàn thành để theo dõi tiến độ."}</p>
             <button class="button ${state.completed.includes(lesson.id) ? "button-secondary" : ""}" type="button" data-complete="${lesson.id}">
@@ -823,6 +930,7 @@ function bindViewEvents() {
   });
 
   bindLessonButtons(viewContainer);
+  bindBookSourceButtons(viewContainer);
 
   viewContainer.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -905,6 +1013,19 @@ function bindViewEvents() {
     });
   }
 
+  const bookSearch = viewContainer.querySelector("[data-book-search]");
+  if (bookSearch) {
+    bookSearch.addEventListener("input", (event) => {
+      state.bookSearch = event.target.value;
+      const results = viewContainer.querySelector(".book-results");
+      const count = viewContainer.querySelector("[data-book-count]");
+      const filtered = getFilteredBooks();
+      results.innerHTML = renderBookSourceCards(filtered);
+      count.textContent = `${filtered.length} / ${window.SkinStudyBooks.books.length} đầu sách`;
+      bindBookSourceButtons(results);
+    });
+  }
+
   viewContainer.querySelectorAll("[data-answer]").forEach((button) => {
     button.addEventListener("click", () => {
       if (state.quizSelected !== null) return;
@@ -936,6 +1057,34 @@ function bindViewEvents() {
 function bindLessonButtons(container) {
   container.querySelectorAll("[data-lesson]").forEach((button) => {
     button.addEventListener("click", () => setView("lesson", button.dataset.lesson));
+  });
+}
+
+function bindBookSourceButtons(container) {
+  container.querySelectorAll("[data-book-link]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const book = window.SkinStudyBooks?.books?.find((item) => item.id === button.dataset.bookLink);
+      if (!book) {
+        console.error(`SkinStudy book source "${button.dataset.bookLink}" is unavailable.`);
+        return;
+      }
+      state.bookSearch = book.title;
+      setView("books");
+    });
+  });
+
+  container.querySelectorAll("[data-session-link]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const sessionNumber = Number(button.dataset.sessionLink);
+      const sessions = window.SkinStudyCurriculum?.sessions;
+      if (!Number.isInteger(sessionNumber) || !Array.isArray(sessions) || !sessions[sessionNumber - 1]) {
+        console.error(`SkinStudy curriculum session "${button.dataset.sessionLink}" is unavailable.`);
+        return;
+      }
+      state.openSession = sessionNumber;
+      setView("curriculum");
+      viewContainer.querySelector(`#session-${sessionNumber}`)?.scrollIntoView({ block: "start" });
+    });
   });
 }
 

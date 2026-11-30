@@ -12,7 +12,8 @@ window.SkinStudyCurriculum = {
     "Đọc bảng thành phần và phân biệt thành phần, tuyên bố tiếp thị, loại sản phẩm và bằng chứng hiệu quả.",
     "Tóm tắt hướng dẫn/chứng cứ về mụn, rosacea, nám, tăng sắc tố và sẹo; nêu rõ giới hạn áp dụng.",
     "Nhận diện tình huống cần ngừng tư vấn tại cơ sở thẩm mỹ và chuyển người học/khách hàng đến bác sĩ hoặc dịch vụ cấp cứu phù hợp.",
-    "Trao đổi rủi ro, giới hạn bằng chứng và lựa chọn không can thiệp bằng ngôn ngữ dễ hiểu, không hứa hẹn kết quả."
+    "Trao đổi rủi ro, giới hạn bằng chứng và lựa chọn không can thiệp bằng ngôn ngữ dễ hiểu, không hứa hẹn kết quả.",
+    "Phân biệt kiến thức nền trong sách với khuyến nghị cần được cập nhật bằng hướng dẫn và tổng quan hiện hành."
   ],
   assessment: [
     { weight: "20%", title: "Kiểm tra kiến thức", detail: "Quiz ngắn sau từng cụm buổi; tập trung vào nguyên tắc, rủi ro và phân biệt nguồn." },
@@ -23,6 +24,7 @@ window.SkinStudyCurriculum = {
   sessions: [
     {
       title: "Khoa học da, hàng rào bảo vệ và giới hạn phân loại",
+      bookSynthesis: "Các sách nền tảng mô tả da như một hệ thống nhiều lớp, có hàng rào, miễn dịch và mất nước qua da. Các thang phân loại giúp đặt câu hỏi học tập nhưng không thay thế khám hoặc chẩn đoán.",
       focus: "Tạo nền tảng sinh học trước khi bàn về sản phẩm hoặc công nghệ.",
       objectives: [
         "Mô tả ở mức khái quát thượng bì, trung bì, mô dưới da và chức năng hàng rào da.",
@@ -44,6 +46,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Khai thác thông tin, quan sát và chuyển tuyến an toàn",
+      bookSynthesis: "Tài liệu da liễu phân biệt dấu hiệu quan sát được với kết luận chuyên môn; số đo thiết bị và ảnh chụp cần được hiểu trong bối cảnh, giới hạn phương pháp và mục đích sử dụng.",
       focus: "Chuẩn hóa giao tiếp và biết điều gì không thể kết luận từ ảnh soi da.",
       objectives: [
         "Thu thập mục tiêu, sản phẩm đang dùng, dị ứng được khai báo, thuốc và thời điểm xuất hiện triệu chứng bằng câu hỏi trung lập.",
@@ -64,6 +67,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Đọc INCI, hiểu tuyên bố mỹ phẩm và chất lượng bằng chứng",
+      bookSynthesis: "Sách về mỹ phẩm giúp nhận diện nhóm thành phần và dạng bào chế. Tên INCI hay cơ chế hợp lý không tự chứng minh hiệu quả của công thức hoàn chỉnh; cần kiểm tra nghiên cứu, nồng độ nếu được công bố, độ ổn định và quy định tại từng nơi.",
       focus: "Tách thông tin thành phần khỏi tuyên bố hiệu quả hoặc điều trị.",
       objectives: [
         "Tìm thành phần, hướng dẫn, cảnh báo, nhà sản xuất và mục đích sử dụng trên nhãn.",
@@ -84,6 +88,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Hàng rào da, viêm da và sử dụng corticosteroid có trách nhiệm",
+      bookSynthesis: "Các chương về hàng rào, da nhạy cảm và viêm da tiếp xúc hỗ trợ việc hiểu nhiều nguyên nhân có thể tạo triệu chứng giống nhau. Sách cũ không được dùng để tự chẩn đoán hoặc thay đổi thuốc kê đơn.",
       focus: "Sửa các thông điệp kiểu “cai nghiện corticoid” và tránh lời khuyên tự đổi thuốc.",
       objectives: [
         "Phân biệt ở mức khái quát kích ứng, dị ứng tiếp xúc và bệnh da cần bác sĩ đánh giá.",
@@ -103,6 +108,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Lão hóa, quang bảo vệ và tổng quan peel/vi kim",
+      bookSynthesis: "Tài liệu về quang lão hóa và trẻ hóa cung cấp bối cảnh cơ chế; các chương peel/vi kim chỉ dùng để thảo luận mục tiêu, bất định và nguy cơ. Khuyến nghị quang bảo vệ được đối chiếu với hướng dẫn hiện hành.",
       focus: "Hiểu cơ chế ở mức học thuật nhưng không biến nội dung thành hướng dẫn thủ thuật.",
       objectives: [
         "Mô tả khác biệt giữa lão hóa nội sinh, tổn thương do UV và các yếu tố môi trường.",
@@ -124,6 +130,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Mesotherapy, PRP và tuyên bố về “đưa dưỡng chất vào da”",
+      bookSynthesis: "Sách thẩm mỹ có thể mô tả cơ chế hoặc quy trình nhưng không chứng minh một chỉ định cụ thể có hiệu quả. Buổi học ưu tiên đánh giá thiết kế nghiên cứu, tính không đồng nhất và ranh giới quản lý thiết bị/sản phẩm.",
       focus: "Đánh giá bằng chứng, quản trị kỳ vọng và hiểu ranh giới giữa thiết bị với sản phẩm.",
       objectives: [
         "Phân biệt giả thuyết cơ chế, nghiên cứu nhỏ và bằng chứng đủ mạnh để đưa ra khuyến nghị.",
@@ -144,6 +151,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Mụn trứng cá: cơ chế, hướng dẫn và giới hạn tư vấn",
+      bookSynthesis: "Các sách mỹ phẩm mô tả thành phần thường gặp và bối cảnh chăm sóc da mụn; chúng không thay hướng dẫn lâm sàng mới hơn, cũng không cho phép kỹ thuật viên tự chọn thuốc hoặc chẩn đoán tình trạng dạng mụn.",
       focus: "Học cách đọc hướng dẫn điều trị, không tự kê thuốc hoặc hướng dẫn nặn mụn.",
       objectives: [
         "Tóm tắt các cơ chế chính của mụn và phân biệt kiến thức sinh học với chẩn đoán cá nhân.",
@@ -164,6 +172,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Rosacea, đỏ da và tăng sắc tố sau viêm",
+      bookSynthesis: "Tài liệu theo vấn đề giúp so sánh rosacea, da nhạy cảm và phản ứng với mỹ phẩm. Đỏ da có nhiều nguyên nhân; việc nhận biết dấu hiệu cần bác sĩ đánh giá quan trọng hơn gắn nhãn bệnh.",
       focus: "Phân biệt thuật ngữ quan sát với chẩn đoán và không dùng công nghệ thay khám bệnh.",
       objectives: [
         "Mô tả khác biệt khái quát giữa mụn và rosacea nhưng tránh chẩn đoán tại cơ sở thẩm mỹ.",
@@ -184,6 +193,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Nám, PIH và chăm sóc sắc tố ở nhiều tông da",
+      bookSynthesis: "Sách về sắc tố và da màu hỗ trợ nhận diện yếu tố sinh học và bối cảnh quang bảo vệ. Phân loại trong sách không xác định chắc chắn nguyên nhân, độ sâu hay lựa chọn thủ thuật cho một cá nhân.",
       focus: "Thay các khẳng định chẩn đoán độ sâu/laser nhanh bằng cách đánh giá nguồn và nguy cơ tái phát.",
       objectives: [
         "Giải thích nám là tình trạng phức tạp, có thể kéo dài/tái phát và cần kế hoạch phù hợp từng người.",
@@ -205,6 +215,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Sẹo mụn, sẹo lồi và kết quả điều trị có giới hạn",
+      bookSynthesis: "Các chương về sẹo và tái tạo bề mặt được dùng để lập bản đồ mục tiêu và biến chứng có thể xảy ra. Lựa chọn thủ thuật phụ thuộc đánh giá chuyên môn; buổi học không hướng dẫn thực hiện.",
       focus: "Hiểu cách phân loại sẹo ở mức tổng quan và vì sao điều trị thuộc phạm vi bác sĩ.",
       objectives: [
         "Phân biệt khái niệm sẹo lõm, sẹo phì đại và sẹo lồi ở mức mô tả.",
@@ -226,6 +237,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Nốt ruồi, tổn thương sắc tố và giới hạn của Plasma",
+      bookSynthesis: "Giáo trình da liễu tổng quát củng cố nguyên tắc rằng tổn thương sắc tố cần được đánh giá y khoa khi có dấu hiệu đáng ngờ. Nội dung thẩm mỹ không thể xác nhận tổn thương lành tính qua ảnh hay thiết bị.",
       focus: "Đặt an toàn chẩn đoán và chuyển khám lên trước mong muốn xóa tổn thương.",
       objectives: [
         "Nhận biết các dấu hiệu cảnh báo chung để khuyến khích đi khám, không kết luận lành/ác.",
@@ -245,6 +257,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Laser CO2 fractional, Q-switched Nd:YAG và điều trị sắc tố",
+      bookSynthesis: "Sách laser trình bày tương tác mô, an toàn và các nhóm ứng dụng. Các thông tin này chỉ là nền tảng để đọc bằng chứng và rủi ro; không cung cấp thông số hay quy trình vận hành.",
       focus: "So sánh nguyên lý ở mức khái niệm và thẩm định bằng chứng, nguy cơ của công nghệ laser.",
       objectives: [
         "Mô tả khác biệt khái quát giữa tái tạo bề mặt fractional và laser tác động sắc tố mà không chuyển thành quy trình vận hành.",
@@ -268,6 +281,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "HIFU và thiết bị năng lượng: bằng chứng không đồng nghĩa bảo đảm",
+      bookSynthesis: "Nguồn về laser/ánh sáng không thể được suy rộng thành bằng chứng cho HIFU. Cần xác định đúng loại thiết bị, mục tiêu, kết cục đo lường, thời gian theo dõi và rủi ro trước khi diễn giải quảng cáo.",
       focus: "Đánh giá tuyên bố nâng cơ/giảm mỡ và hiểu rủi ro thiết bị.",
       objectives: [
         "Mô tả HIFU/MFU ở mức nguyên lý tổng quát và phân biệt thiết bị, đầu phát, chỉ định và nghiên cứu cụ thể.",
@@ -288,6 +302,7 @@ window.SkinStudyCurriculum = {
     },
     {
       title: "Phòng ngừa nhiễm khuẩn, đạo đức, phạm vi hành nghề và capstone",
+      bookSynthesis: "Sách chăm sóc da cung cấp bối cảnh về vệ sinh và nhiễm khuẩn; quy trình thực tế phải tuân theo hướng dẫn kiểm soát nhiễm khuẩn và quy định địa phương đang có hiệu lực.",
       focus: "Tổng hợp kiến thức thành quyết định an toàn, không phải bài thi thao tác.",
       objectives: [
         "Giải thích nguyên tắc phòng ngừa chuẩn và vì sao làm sạch, khử khuẩn, tiệt khuẩn không thể hoán đổi.",

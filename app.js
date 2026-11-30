@@ -269,6 +269,7 @@ const flashcards = [
 const STORAGE_KEY = "skinstudy-progress-v1";
 const emptyState = () => ({
   completed: [],
+  completedSessions: [],
   view: "home",
   lessonId: null,
   search: "",
@@ -309,7 +310,10 @@ function loadState() {
     return {
       ...emptyState(),
       completed: parsed.completed.filter((id) => lessons.some((lesson) => lesson.id === id)),
-      view: ["home", "library", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
+      completedSessions: Array.isArray(parsed.completedSessions)
+        ? parsed.completedSessions.filter((id) => window.SkinStudyCurriculum.sessions.some((_, index) => id === `session-${index + 1}`))
+        : [],
+      view: ["home", "library", "curriculum", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
       lessonId: lessons.some((lesson) => lesson.id === parsed.lessonId) ? parsed.lessonId : null,
       reviewMode: ["cards", "quiz"].includes(parsed.reviewMode) ? parsed.reviewMode : "cards",
       flashcardSchedule
@@ -325,6 +329,7 @@ function saveState() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
       completed: state.completed,
+      completedSessions: state.completedSessions,
       view: state.view,
       lessonId: state.lessonId,
       reviewMode: state.reviewMode,
@@ -361,7 +366,7 @@ function render() {
     state.lessonId = null;
   }
 
-  const sectionNames = { home: "Lộ trình", library: "Thư viện", review: "Ôn tập", lesson: "Bài học" };
+  const sectionNames = { home: "Lộ trình", curriculum: "Giáo trình", library: "Thư viện", review: "Ôn tập", lesson: "Bài học" };
   currentSection.textContent = sectionNames[state.view] || "Lộ trình";
 
   document.querySelectorAll("[data-view]").forEach((button) => {
@@ -371,7 +376,8 @@ function render() {
     else button.removeAttribute("aria-current");
   });
 
-  if (state.view === "library") viewContainer.innerHTML = renderLibrary();
+  if (state.view === "curriculum") viewContainer.innerHTML = renderCurriculum();
+  else if (state.view === "library") viewContainer.innerHTML = renderLibrary();
   else if (state.view === "review") viewContainer.innerHTML = renderReview();
   else if (state.view === "lesson") viewContainer.innerHTML = renderLesson();
   else viewContainer.innerHTML = renderHome();
@@ -435,7 +441,10 @@ function renderHome() {
           <p class="eyebrow">Chào mừng đến với SkinStudy</p>
           <h1>Hiểu làn da.<br>Học từ bằng chứng.</h1>
           <p class="hero-copy">Một lộ trình từ kiến thức cơ bản đến tư duy nghiên cứu — học từng bước, đọc nguồn và nhận biết giới hạn của thông tin.</p>
-          <button class="button" type="button" data-lesson="${firstLesson.id}">Bắt đầu học <span aria-hidden="true">→</span></button>
+          <div class="hero-actions">
+            <button class="button" type="button" data-lesson="${firstLesson.id}">Bắt đầu học <span aria-hidden="true">→</span></button>
+            <button class="button button-secondary" type="button" data-view="curriculum">Giáo trình 14 buổi</button>
+          </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <span class="hero-orbit"></span><span class="hero-leaf hero-leaf-one"></span><span class="hero-leaf hero-leaf-two"></span><span class="hero-center">s</span>
@@ -464,6 +473,131 @@ function renderHome() {
           <div class="roadmap-list">${roadmap}</div>
         </section>
       </div>
+    </div>`;
+}
+
+function renderCurriculum() {
+  const course = window.SkinStudyCurriculum;
+  if (!course || !Array.isArray(course.sessions)) {
+    console.error("SkinStudy curriculum content is unavailable.");
+    return `<section class="page"><h1 class="page-title">Chưa tải được giáo trình</h1><p class="page-intro">Hãy tải lại trang. Nếu lỗi tiếp diễn, kiểm tra tệp curriculum.js.</p></section>`;
+  }
+
+  const completedCount = state.completedSessions.length;
+  const progress = Math.round((completedCount / course.sessions.length) * 100);
+  const outcomes = course.outcomes.map((outcome) => `<li>${escapeHtml(outcome)}</li>`).join("");
+  const assessment = course.assessment.map((item) => `
+    <article class="assessment-card">
+      <span class="assessment-weight">${escapeHtml(item.weight)}</span>
+      <h3>${escapeHtml(item.title)}</h3>
+      <p>${escapeHtml(item.detail)}</p>
+    </article>`).join("");
+  const sessions = course.sessions.map((session, index) => {
+    const sessionId = `session-${index + 1}`;
+    const complete = state.completedSessions.includes(sessionId);
+    const objectives = session.objectives.map((objective) => `<li>${escapeHtml(objective)}</li>`).join("");
+    const topics = session.topics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join("");
+    const sources = session.sources.map((source) => `
+      <li>
+        <a class="source-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>
+        <span class="source-type">${escapeHtml(source.type)}</span>
+      </li>`).join("");
+
+    return `
+      <details class="curriculum-session">
+        <summary>
+          <span class="session-number">Buổi ${String(index + 1).padStart(2, "0")}</span>
+          <span class="session-title">${escapeHtml(session.title)}</span>
+          <span class="session-duration">${escapeHtml(course.sessionDuration)}</span>
+          <span class="session-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="curriculum-session-body">
+          <p class="session-focus">${escapeHtml(session.focus)}</p>
+          <div class="session-detail-grid">
+            <section>
+              <h3>Mục tiêu buổi học</h3>
+              <ul>${objectives}</ul>
+            </section>
+            <section>
+              <h3>Nội dung trọng tâm</h3>
+              <ul>${topics}</ul>
+            </section>
+          </div>
+          <div class="session-activity-grid">
+            <section class="session-activity">
+              <h3>Hoạt động học</h3>
+              <p>${escapeHtml(session.activity)}</p>
+            </section>
+            <section class="session-activity">
+              <h3>Đánh giá nhanh</h3>
+              <p>${escapeHtml(session.assessment)}</p>
+            </section>
+          </div>
+          <section class="session-sources">
+            <h3>Nguồn tham khảo</h3>
+            <ul class="source-list">${sources}</ul>
+          </section>
+          <button class="button ${complete ? "button-secondary" : ""}" type="button" data-session-complete="${sessionId}">
+            ${complete ? "Đã hoàn thành · Bỏ đánh dấu" : "Đánh dấu đã học"}
+          </button>
+        </div>
+      </details>`;
+  }).join("");
+
+  return `
+    <div class="page curriculum-page">
+      <p class="eyebrow">Chương trình học có dẫn nguồn</p>
+      <h1 class="page-title">${escapeHtml(course.title)}</h1>
+      <p class="page-intro">${escapeHtml(course.subtitle)}</p>
+
+      <section class="curriculum-banner">
+        <div class="curriculum-meta">
+          <div><span>Quy mô</span><strong>${course.sessions.length} buổi</strong></div>
+          <div><span>Thời lượng gợi ý</span><strong>28 giờ học</strong></div>
+          <div><span>Định dạng</span><strong>Kiến thức + ca giả lập</strong></div>
+        </div>
+        <p>${escapeHtml(course.audience)}</p>
+        <p class="session-format"><strong>Cấu trúc mỗi buổi:</strong> ${escapeHtml(course.sessionFormat)}</p>
+      </section>
+
+      <section class="scope-notice" aria-label="Giới hạn an toàn của chương trình">
+        <strong>Phạm vi và an toàn</strong>
+        <p>${escapeHtml(course.scopeNotice)}</p>
+        <p>${escapeHtml(course.regionalNote)}</p>
+      </section>
+
+      <section class="curriculum-section" aria-labelledby="outcomes-title">
+        <div class="section-heading">
+          <div><h2 id="outcomes-title">Mục tiêu đầu ra</h2><p>Năng lực kiến thức và giao tiếp an toàn — không phải chứng nhận hành nghề.</p></div>
+        </div>
+        <div class="outcomes-card"><ul>${outcomes}</ul></div>
+      </section>
+
+      <section class="curriculum-progress" aria-label="Tiến độ giáo trình">
+        <div class="progress-card">
+          <div class="progress-number">${progress}%</div>
+          <div class="progress-copy"><strong>Tiến độ giáo trình</strong>${completedCount} / ${course.sessions.length} buổi đã đánh dấu hoàn thành</div>
+          <div class="progress-track" role="progressbar" aria-label="Tiến độ giáo trình" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: ${progress}%"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="curriculum-section" aria-labelledby="sessions-title">
+        <div class="section-heading">
+          <div><h2 id="sessions-title">Nội dung chi tiết từng buổi</h2><p>Mở một buổi để xem mục tiêu, nội dung, hoạt động, đánh giá và tài liệu.</p></div>
+        </div>
+        <div class="curriculum-sessions">${sessions}</div>
+      </section>
+
+      <section class="curriculum-section" aria-labelledby="assessment-title">
+        <div class="section-heading">
+          <div><h2 id="assessment-title">Cách đánh giá</h2><p>Đánh giá hiểu biết, đọc nguồn và chuyển tuyến — không chấm kỹ năng thủ thuật.</p></div>
+        </div>
+        <div class="assessment-grid">${assessment}</div>
+      </section>
+
+      <p class="curriculum-footnote">Nguồn tham khảo gồm hướng dẫn chuyên môn, cơ quan quản lý, tổng quan nghiên cứu và tài liệu giáo dục bệnh nhân. Mỗi nguồn có phạm vi và hạn chế riêng; nguồn FDA phản ánh quy định Hoa Kỳ, không thay thế quy định tại Việt Nam.</p>
     </div>`;
 }
 
@@ -703,6 +837,17 @@ function bindViewEvents() {
       state.completed = state.completed.includes(lessonId)
         ? state.completed.filter((id) => id !== lessonId)
         : [...state.completed, lessonId];
+      saveState();
+      render();
+    });
+  });
+
+  viewContainer.querySelectorAll("[data-session-complete]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const sessionId = button.dataset.sessionComplete;
+      state.completedSessions = state.completedSessions.includes(sessionId)
+        ? state.completedSessions.filter((id) => id !== sessionId)
+        : [...state.completedSessions, sessionId];
       saveState();
       render();
     });

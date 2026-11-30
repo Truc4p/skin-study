@@ -1,0 +1,804 @@
+const lessons = [
+  {
+    id: "skin-basics",
+    category: "Nền tảng",
+    level: "Cơ bản",
+    duration: "6 phút",
+    title: "Bắt đầu từ hàng rào bảo vệ da",
+    summary: "Hiểu mục tiêu của chăm sóc da cơ bản trước khi thêm nhiều sản phẩm vào routine.",
+    sourceLabel: "AAD · Skin care basics",
+    sourceUrl: "https://www.aad.org/public/everyday-care/skin-care-basics",
+    sourceType: "Tài liệu giáo dục cộng đồng từ hiệp hội da liễu",
+    sections: [
+      {
+        heading: "Mục tiêu trước, sản phẩm sau",
+        paragraphs: [
+          "Chăm sóc da không cần bắt đầu bằng một tủ sản phẩm. Hãy bắt đầu bằng mục tiêu dễ hiểu: làm sạch nhẹ nhàng, giữ da dễ chịu và bảo vệ da khỏi nắng.",
+          "Quan sát cảm giác căng rát, khô hoặc châm chích sau khi dùng sản phẩm. Đây là thông tin để bạn xem lại cách chăm sóc; nó không đủ để tự kết luận một bệnh da."
+        ]
+      },
+      {
+        heading: "Tạo thói quen có thể duy trì",
+        bullets: [
+          "Giữ routine gọn để dễ nhận ra sản phẩm nào có thể gây khó chịu.",
+          "Đọc hướng dẫn sử dụng và cảnh báo trên nhãn sản phẩm.",
+          "Khi muốn thử sản phẩm mới, thay đổi từng thứ một thay vì thêm nhiều hoạt chất cùng lúc."
+        ]
+      },
+      {
+        heading: "Câu hỏi tự kiểm tra",
+        paragraphs: [
+          "Nếu một routine khiến da khó chịu kéo dài, đừng cố tăng số bước. Tạm ngưng sản phẩm mới gây nghi ngờ và hỏi ý kiến chuyên gia y tế khi triệu chứng đáng lo hoặc không cải thiện."
+        ]
+      }
+    ],
+    callout: "Bài học này là kiến thức phổ thông. Bác sĩ da liễu có thể đánh giá các vấn đề da cần chẩn đoán hoặc điều trị."
+  },
+  {
+    id: "routine-basics",
+    category: "Nền tảng",
+    level: "Cơ bản",
+    duration: "5 phút",
+    title: "Xây routine tối giản",
+    summary: "Một khung học tập dễ bắt đầu: làm sạch, dưỡng ẩm khi cần và chống nắng phù hợp.",
+    sourceLabel: "AAD · Skin care basics",
+    sourceUrl: "https://www.aad.org/public/everyday-care/skin-care-basics",
+    sourceType: "Tài liệu giáo dục cộng đồng từ hiệp hội da liễu",
+    sections: [
+      {
+        heading: "Bắt đầu với vài bước ổn định",
+        paragraphs: [
+          "Hãy xem routine là thói quen chăm sóc, không phải công thức điều trị. Một khung cơ bản có thể gồm làm sạch nhẹ nhàng, dưỡng ẩm nếu da cần và chống nắng ban ngày.",
+          "Chọn sản phẩm theo độ dung nạp và hướng dẫn trên nhãn; tên gọi như “tự nhiên”, “detox” hay “chuyên sâu” không tự chứng minh hiệu quả."
+        ]
+      },
+      {
+        heading: "Theo dõi phản ứng một cách có hệ thống",
+        bullets: [
+          "Ghi lại tên sản phẩm, thời điểm bắt đầu và những thay đổi bạn nhận thấy.",
+          "Đừng thêm nhiều sản phẩm mới cùng lúc; như vậy khó xác định điều gì phù hợp.",
+          "Nếu xuất hiện sưng, đau nhiều, phản ứng mạnh hoặc tình trạng kéo dài, trao đổi với nhân viên y tế."
+        ]
+      },
+      {
+        heading: "Điều routine tối giản không làm",
+        paragraphs: [
+          "Routine phổ thông không thể thay thế đánh giá y khoa cho phát ban, mụn nặng, tổn thương thay đổi hoặc bệnh da mạn tính. Hãy dùng bài học này để đặt câu hỏi tốt hơn, không để tự chẩn đoán."
+        ]
+      }
+    ],
+    callout: "Không có một routine duy nhất phù hợp với mọi người. Tình trạng da, dị ứng, thuốc đang dùng và môi trường đều có thể làm thay đổi lựa chọn."
+  },
+  {
+    id: "acne-and-evidence",
+    category: "Chăm sóc tình trạng thường gặp",
+    level: "Trung cấp",
+    duration: "7 phút",
+    title: "Đọc thông tin về chăm sóc da mụn",
+    summary: "Nhận biết một số thói quen chăm sóc có thể làm da kích ứng và cách kiểm tra nguồn.",
+    sourceLabel: "AAD · Habits that can worsen acne",
+    sourceUrl: "https://www.aad.org/public/diseases/acne/skin-care/habits-stop",
+    sourceType: "Khuyến nghị giáo dục cho người bệnh; không thay thế phác đồ cá nhân",
+    sections: [
+      {
+        heading: "Đừng đổi sản phẩm liên tục",
+        paragraphs: [
+          "Theo tài liệu giáo dục của AAD, việc thử một sản phẩm trị mụn mới mỗi tuần có thể gây kích ứng; họ nêu rằng một số sản phẩm cần khoảng 6–8 tuần mới thấy cải thiện ban đầu. Đây là thông tin chung, không phải lời hứa về kết quả cho từng người."
+        ]
+      },
+      {
+        heading: "Kiểm tra cách diễn đạt",
+        bullets: [
+          "Tìm xem nguồn có nói rõ ai viết và đối tượng hướng tới hay không.",
+          "Phân biệt hướng dẫn chăm sóc phổ thông với nghiên cứu lâm sàng hoặc phác đồ do bác sĩ lập.",
+          "Một nhãn “non-comedogenic” không đảm bảo mọi người đều không bị kích ứng hoặc nổi mụn."
+        ]
+      },
+      {
+        heading: "Khi nào cần tìm trợ giúp",
+        paragraphs: [
+          "Nếu mụn gây đau, để lại sẹo, ảnh hưởng nhiều đến sinh hoạt hoặc không cải thiện, hãy trao đổi với bác sĩ da liễu thay vì tự tăng mức độ can thiệp."
+        ]
+      }
+    ],
+    callout: "Không tự nặn mụn viêm, chích da hoặc dùng thiết bị xâm lấn theo hướng dẫn trên mạng. Bài học này không dạy thủ thuật."
+  },
+  {
+    id: "sun-protection",
+    category: "Chăm sóc tình trạng thường gặp",
+    level: "Trung cấp",
+    duration: "6 phút",
+    title: "Hiểu nhãn kem chống nắng",
+    summary: "Học cách đọc các đặc điểm bảo vệ được AAD khuyến nghị trong hướng dẫn của họ.",
+    sourceLabel: "AAD · How to apply sunscreen",
+    sourceUrl: "https://www.aad.org/public/diseases/skin-cancer/prevent/sunscreen-apply",
+    sourceType: "Hướng dẫn phòng ngừa và sử dụng kem chống nắng",
+    sections: [
+      {
+        heading: "Ba thông tin cần nhận diện",
+        bullets: [
+          "Broad-spectrum: nhãn cho biết sản phẩm bảo vệ trước tia UVA và UVB.",
+          "SPF 30 trở lên: AAD khuyến nghị mức này trong hướng dẫn cộng đồng của họ.",
+          "Water resistant: xem thời gian kháng nước ghi trên nhãn; không có nghĩa là chống nước hoàn toàn."
+        ]
+      },
+      {
+        heading: "Chống nắng không chỉ là một sản phẩm",
+        paragraphs: [
+          "AAD cũng khuyến nghị kết hợp tìm bóng râm và quần áo che chắn. Hãy đọc hướng dẫn của sản phẩm để biết cách dùng và thời điểm thoa lại; điều kiện sử dụng có thể khác nhau."
+        ]
+      },
+      {
+        heading: "Đọc giới hạn của SPF",
+        paragraphs: [
+          "SPF là một phần thông tin trên nhãn, không phải lời bảo đảm rằng có thể ở ngoài nắng vô thời hạn. Việc che chắn và làm theo nhãn sản phẩm vẫn quan trọng."
+        ]
+      }
+    ],
+    callout: "Đây là thông tin giáo dục phổ thông. Với tình trạng da đặc biệt, tiền sử dị ứng hoặc thuốc làm tăng nhạy cảm ánh sáng, hãy hỏi bác sĩ/dược sĩ."
+  },
+  {
+    id: "research-literacy",
+    category: "Nghiên cứu & tư duy phản biện",
+    level: "Nâng cao",
+    duration: "8 phút",
+    title: "Đọc một tuyên bố chăm sóc da",
+    summary: "Tách câu quảng cáo khỏi câu hỏi nghiên cứu và kiểm tra xem bằng chứng có phù hợp hay không.",
+    sourceLabel: "NLM · PubMed",
+    sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/",
+    sourceType: "Cơ sở dữ liệu tài liệu y sinh; cần đọc bài gốc và đánh giá phương pháp",
+    sections: [
+      {
+        heading: "Chuyển tuyên bố thành câu hỏi",
+        paragraphs: [
+          "Ví dụ, thay vì hỏi “hoạt chất này có tốt không?”, hãy ghi rõ nhóm người, sản phẩm/cách dùng, điều so sánh và kết quả cần đo. Câu hỏi cụ thể giúp tìm đúng loại nghiên cứu hơn."
+        ]
+      },
+      {
+        heading: "Đọc nghiên cứu theo từng lớp",
+        bullets: [
+          "Kiểm tra mục tiêu, số người tham gia, thời gian theo dõi và tiêu chí đo kết quả.",
+          "Xem nghiên cứu có nhóm so sánh hay không và liệu kết quả có thể áp dụng cho câu hỏi của bạn.",
+          "Đọc phần hạn chế, xung đột lợi ích và các nghiên cứu khác; một nghiên cứu đơn lẻ không tạo thành đồng thuận.",
+          "Tổng quan hệ thống có thể giúp gom bằng chứng, nhưng độ tin cậy vẫn phụ thuộc chất lượng các nghiên cứu được đưa vào."
+        ]
+      },
+      {
+        heading: "Gắn nhãn mức độ chắc chắn",
+        paragraphs: [
+          "Trong thư viện học tập, hãy ghi rõ nguồn, loại tài liệu, ngày xem và điều chưa biết. Tránh biến kết quả sơ bộ hoặc cơ chế giả định thành lời khuyên điều trị."
+        ]
+      }
+    ],
+    callout: "PubMed là công cụ tìm tài liệu, không phải con dấu xác nhận mọi bài viết đều có chất lượng cao hoặc áp dụng được cho từng cá nhân."
+  }
+];
+
+const tracks = [
+  {
+    title: "Nền tảng chăm sóc da",
+    description: "Xây kiến thức nền và thói quen đơn giản trước khi học hoạt chất.",
+    icon: "◌",
+    category: "Nền tảng",
+    tag: "Bắt đầu tại đây"
+  },
+  {
+    title: "Chủ đề thường gặp",
+    description: "Học cách đọc nguồn về mụn và bảo vệ da khỏi ánh nắng.",
+    icon: "✳",
+    category: "Chăm sóc tình trạng thường gặp",
+    tag: "Ứng dụng"
+  },
+  {
+    title: "Đọc nghiên cứu",
+    description: "Đặt câu hỏi, đánh giá phương pháp và nhận biết điều chưa biết.",
+    icon: "⌕",
+    category: "Nghiên cứu & tư duy phản biện",
+    tag: "Nâng cao"
+  }
+];
+
+const futureTopics = [
+  "Giải phẫu và sinh lý da",
+  "Hoạt chất: cơ chế, bằng chứng và giới hạn",
+  "Sắc tố và lão hóa: phân biệt tuyên bố với dữ liệu",
+  "Thiết bị/thủ thuật: kiến thức an toàn, không tự thực hành"
+];
+
+const quizQuestions = [
+  {
+    question: "Điều nào giúp bạn xác định sản phẩm mới có thể liên quan đến phản ứng trên da?",
+    answers: [
+      "Thêm nhiều sản phẩm cùng lúc để tiết kiệm thời gian",
+      "Thay đổi từng sản phẩm và ghi lại thời điểm bắt đầu",
+      "Chọn sản phẩm có nhiều hoạt chất nhất"
+    ],
+    correct: 1,
+    explanation: "Thay đổi từng sản phẩm giúp bạn quan sát mối liên hệ rõ hơn; dấu hiệu bất thường vẫn cần được đánh giá phù hợp."
+  },
+  {
+    question: "Theo hướng dẫn AAD được trích trong bài, một nhãn chống nắng cần có đặc điểm nào?",
+    answers: [
+      "SPF bất kỳ, miễn là sản phẩm ghi “natural”",
+      "Broad-spectrum, SPF 30 trở lên và kháng nước",
+      "Chỉ cần chỉ số SPF cao, không cần đọc thêm nhãn"
+    ],
+    correct: 1,
+    explanation: "AAD khuyến nghị broad-spectrum, SPF 30 trở lên và water resistant trong hướng dẫn được liên kết."
+  },
+  {
+    question: "PubMed nên được hiểu như thế nào?",
+    answers: [
+      "Cơ sở dữ liệu để tìm tài liệu y sinh, không bảo đảm mọi bài đều có chất lượng cao",
+      "Một phác đồ điều trị đã được cá nhân hóa",
+      "Bằng chứng rằng kết quả nghiên cứu áp dụng cho tất cả mọi người"
+    ],
+    correct: 0,
+    explanation: "Cần đọc phương pháp, giới hạn và các nguồn khác; việc một bài có trên cơ sở dữ liệu không tự xác nhận kết luận."
+  }
+];
+
+const flashcards = [
+  {
+    id: "routine-change",
+    prompt: "Để hiểu phản ứng với một sản phẩm mới, nên thay đổi routine như thế nào?",
+    answer: "Thử từng sản phẩm mới một và ghi lại thời điểm bắt đầu cùng phản ứng quan sát được. Cách này giúp nhận ra mối liên hệ dễ hơn, nhưng không dùng để tự chẩn đoán."
+  },
+  {
+    id: "sunscreen-label",
+    prompt: "Ba đặc điểm nào AAD khuyến nghị tìm trên nhãn kem chống nắng?",
+    answer: "Broad-spectrum, SPF 30 trở lên và water resistant. Đọc nhãn để biết thời gian kháng nước và cách sử dụng."
+  },
+  {
+    id: "pubmed",
+    prompt: "Một bài xuất hiện trên PubMed có đồng nghĩa kết luận đã được chứng minh chắc chắn không?",
+    answer: "Không. PubMed là cơ sở dữ liệu để tìm tài liệu y sinh. Cần đọc phương pháp, giới hạn và các nghiên cứu liên quan."
+  },
+  {
+    id: "acne-patience",
+    prompt: "Vì sao không nên đổi sản phẩm trị mụn mới mỗi tuần?",
+    answer: "Việc đổi liên tục có thể gây kích ứng và khó đánh giá kết quả. AAD cho biết một số sản phẩm cần khoảng 6–8 tuần mới có thể thấy cải thiện ban đầu."
+  },
+  {
+    id: "water-resistant",
+    prompt: "Nhãn “water resistant” có nghĩa là kem chống nắng hoàn toàn không trôi trong nước không?",
+    answer: "Không. Hãy xem thời gian kháng nước ghi trên nhãn và làm theo hướng dẫn của sản phẩm."
+  }
+];
+
+const STORAGE_KEY = "skinstudy-progress-v1";
+const emptyState = () => ({
+  completed: [],
+  view: "home",
+  lessonId: null,
+  search: "",
+  reviewMode: "cards",
+  flashcardId: null,
+  flashcardFlipped: false,
+  flashcardSchedule: {},
+  quizIndex: 0,
+  quizScore: 0,
+  quizSelected: null,
+  quizFinished: false
+});
+
+const viewContainer = document.querySelector("#view-container");
+const currentSection = document.querySelector("#current-section");
+const warning = document.querySelector("#storage-warning");
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (!saved) return emptyState();
+
+    const parsed = JSON.parse(saved);
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.completed)) {
+      throw new TypeError("Saved learning progress has an unexpected format.");
+    }
+
+    const storedSchedule = parsed.flashcardSchedule && typeof parsed.flashcardSchedule === "object"
+      ? parsed.flashcardSchedule
+      : {};
+    const flashcardSchedule = Object.fromEntries(flashcards.flatMap((card) => {
+      const schedule = storedSchedule[card.id];
+      if (!schedule || !Number.isFinite(schedule.dueAt) || !Number.isInteger(schedule.streak)) return [];
+      return [[card.id, { dueAt: Math.max(0, schedule.dueAt), streak: Math.max(0, schedule.streak) }]];
+    }));
+
+    return {
+      ...emptyState(),
+      completed: parsed.completed.filter((id) => lessons.some((lesson) => lesson.id === id)),
+      view: ["home", "library", "review", "lesson"].includes(parsed.view) ? parsed.view : "home",
+      lessonId: lessons.some((lesson) => lesson.id === parsed.lessonId) ? parsed.lessonId : null,
+      reviewMode: ["cards", "quiz"].includes(parsed.reviewMode) ? parsed.reviewMode : "cards",
+      flashcardSchedule
+    };
+  } catch (error) {
+    console.error("Could not read SkinStudy progress from local storage.", error);
+    warning.hidden = false;
+    return emptyState();
+  }
+}
+
+function saveState() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      completed: state.completed,
+      view: state.view,
+      lessonId: state.lessonId,
+      reviewMode: state.reviewMode,
+      flashcardSchedule: state.flashcardSchedule
+    }));
+    warning.hidden = true;
+  } catch (error) {
+    console.error("Could not save SkinStudy progress to local storage.", error);
+    warning.hidden = false;
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function setView(view, lessonId = null) {
+  state.view = view;
+  state.lessonId = lessonId;
+  if (view === "review") resetQuiz();
+  saveState();
+  render();
+}
+
+function render() {
+  if (state.view === "lesson" && !lessons.some((lesson) => lesson.id === state.lessonId)) {
+    state.view = "home";
+    state.lessonId = null;
+  }
+
+  const sectionNames = { home: "Lộ trình", library: "Thư viện", review: "Ôn tập", lesson: "Bài học" };
+  currentSection.textContent = sectionNames[state.view] || "Lộ trình";
+
+  document.querySelectorAll("[data-view]").forEach((button) => {
+    const active = button.dataset.view === state.view || (state.view === "lesson" && button.dataset.view === "home");
+    button.classList.toggle("is-active", active);
+    if (active && button.matches(".nav-item")) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+
+  if (state.view === "library") viewContainer.innerHTML = renderLibrary();
+  else if (state.view === "review") viewContainer.innerHTML = renderReview();
+  else if (state.view === "lesson") viewContainer.innerHTML = renderLesson();
+  else viewContainer.innerHTML = renderHome();
+
+  bindViewEvents();
+}
+
+function renderProgress() {
+  const completedCount = state.completed.length;
+  const percent = Math.round((completedCount / lessons.length) * 100);
+  return `
+    <div class="progress-card">
+      <div class="progress-number">${percent}%</div>
+      <div class="progress-copy">
+        <strong>Tiến độ học của bạn</strong>
+        ${completedCount} / ${lessons.length} bài học đã hoàn thành
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ học" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" style="width: ${percent}%"></div>
+      </div>
+    </div>`;
+}
+
+function renderHome() {
+  const firstLesson = lessons[0];
+  const trackMarkup = tracks.map((track) => {
+    const count = lessons.filter((lesson) => lesson.category === track.category).length;
+    return `
+      <article class="track-card">
+        <div class="track-top">
+          <span class="track-icon" aria-hidden="true">${track.icon}</span>
+          <span class="track-tag">${track.tag}</span>
+        </div>
+        <h3>${track.title}</h3>
+        <p>${track.description}</p>
+        <div class="track-meta">
+          <span>${count} bài học</span>
+          <button type="button" data-filter="${escapeHtml(track.category)}">Khám phá →</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  const lessonRows = lessons.slice(0, 3).map((lesson) => `
+    <div class="lesson-row">
+      <span class="lesson-check" aria-hidden="true">${state.completed.includes(lesson.id) ? "✓" : "→"}</span>
+      <div class="lesson-row-copy">
+        <strong>${lesson.title}</strong>
+        <span>${lesson.category} · ${lesson.duration}</span>
+      </div>
+      <button class="lesson-link" type="button" data-lesson="${lesson.id}">${state.completed.includes(lesson.id) ? "Ôn lại" : "Học"}</button>
+    </div>`).join("");
+
+  const roadmap = futureTopics.map((topic, index) => `
+    <div class="roadmap-item"><span class="roadmap-bullet" aria-hidden="true">${index + 1}</span><span>${topic}</span></div>
+  `).join("");
+
+  return `
+    <div class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Chào mừng đến với SkinStudy</p>
+          <h1>Hiểu làn da.<br>Học từ bằng chứng.</h1>
+          <p class="hero-copy">Một lộ trình từ kiến thức cơ bản đến tư duy nghiên cứu — học từng bước, đọc nguồn và nhận biết giới hạn của thông tin.</p>
+          <button class="button" type="button" data-lesson="${firstLesson.id}">Bắt đầu học <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-orbit"></span><span class="hero-leaf hero-leaf-one"></span><span class="hero-leaf hero-leaf-two"></span><span class="hero-center">s</span>
+        </div>
+      </section>
+
+      ${renderProgress()}
+
+      <section aria-labelledby="tracks-heading">
+        <div class="section-heading">
+          <div><h2 id="tracks-heading">Lộ trình học tập</h2><p>Đi từ kiến thức nền đến đọc hiểu nghiên cứu.</p></div>
+          <button class="text-button" type="button" data-view="library">Xem tất cả bài →</button>
+        </div>
+        <div class="track-list">${trackMarkup}</div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="feature-card" aria-labelledby="continue-heading">
+          <h3 id="continue-heading">Bài học trong lộ trình</h3>
+          <p>Bài học ngắn, có nguồn để bạn tự đọc sâu hơn.</p>
+          <div class="lesson-list">${lessonRows}</div>
+        </section>
+        <section class="feature-card" aria-labelledby="advanced-heading">
+          <h3 id="advanced-heading">Hướng phát triển chuyên sâu</h3>
+          <p>Các chủ đề mở rộng sẽ được biên tập và gắn nguồn trước khi xuất bản.</p>
+          <div class="roadmap-list">${roadmap}</div>
+        </section>
+      </div>
+    </div>`;
+}
+
+function getFilteredLessons() {
+  const query = state.search.trim().toLocaleLowerCase("vi");
+  return lessons.filter((lesson) => {
+    const searchable = `${lesson.title} ${lesson.summary} ${lesson.category} ${lesson.level}`.toLocaleLowerCase("vi");
+    return searchable.includes(query);
+  });
+}
+
+function renderLessonCards(items) {
+  if (!items.length) return `<div class="empty-state">Chưa tìm thấy bài học phù hợp. Hãy thử từ khóa khác.</div>`;
+  return items.map((lesson) => `
+    <article class="lesson-card">
+      <div class="lesson-card-top">
+        <span class="level-tag">${lesson.level}</span>
+        <span class="evidence-tag">Có nguồn tham khảo</span>
+      </div>
+      <h2>${lesson.title}</h2>
+      <p>${lesson.summary}</p>
+      <div class="lesson-card-bottom">
+        <span>${lesson.category} · ${lesson.duration}</span>
+        <button class="lesson-link" type="button" data-lesson="${lesson.id}">Mở bài →</button>
+      </div>
+    </article>`).join("");
+}
+
+function renderLibrary() {
+  const filtered = getFilteredLessons();
+  return `
+    <div class="page">
+      <p class="eyebrow">Tra cứu & học tập</p>
+      <h1 class="page-title">Thư viện kiến thức</h1>
+      <p class="page-intro">Mỗi bài học ghi rõ nguồn tham khảo và phạm vi sử dụng. Đây là tài liệu học phổ thông, không phải chẩn đoán hay phác đồ cá nhân.</p>
+      <label class="search-wrap">
+        <input class="search-input" type="search" data-search value="${escapeHtml(state.search)}" placeholder="Thử “mụn”, “chống nắng” hoặc “nghiên cứu”" aria-label="Tìm bài học">
+      </label>
+      <p class="page-intro" aria-live="polite">${filtered.length} bài học</p>
+      <div class="library-results">${renderLessonCards(filtered)}</div>
+    </div>`;
+}
+
+function renderLesson() {
+  const lesson = lessons.find((item) => item.id === state.lessonId);
+  if (!lesson) {
+    state.view = "library";
+    state.lessonId = null;
+    return renderLibrary();
+  }
+
+  const sections = lesson.sections.map((section) => `
+    <section class="lesson-prose">
+      <h2>${section.heading}</h2>
+      ${section.paragraphs ? section.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("") : ""}
+      ${section.bullets ? `<ul>${section.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul>` : ""}
+    </section>`).join("");
+
+  return `
+    <div class="page">
+      <div class="lesson-layout">
+        <article class="lesson-content">
+          <button class="back-link" type="button" data-view="library">← Quay lại thư viện</button>
+          <p class="eyebrow">${lesson.category} · ${lesson.duration}</p>
+          <h1>${lesson.title}</h1>
+          <p class="lesson-summary">${lesson.summary}</p>
+          ${sections}
+          <div class="lesson-callout">${lesson.callout}</div>
+        </article>
+        <aside class="lesson-aside" aria-label="Nguồn và tiến độ bài học">
+          <h2>Nguồn tham khảo</h2>
+          <p>Đọc nguồn gốc để xem đầy đủ bối cảnh và giới hạn.</p>
+          <ul class="source-list">
+            <li>
+              <a class="source-link" href="${lesson.sourceUrl}" target="_blank" rel="noopener noreferrer">${lesson.sourceLabel} ↗</a>
+              <span class="source-type">${lesson.sourceType}</span>
+            </li>
+          </ul>
+          <div class="lesson-status">
+            <p>${state.completed.includes(lesson.id) ? "Bài học đã được đánh dấu hoàn thành." : "Đánh dấu hoàn thành để theo dõi tiến độ."}</p>
+            <button class="button ${state.completed.includes(lesson.id) ? "button-secondary" : ""}" type="button" data-complete="${lesson.id}">
+              ${state.completed.includes(lesson.id) ? "Bỏ đánh dấu" : "Đánh dấu hoàn thành"}
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>`;
+}
+
+function renderReview() {
+  return state.reviewMode === "quiz" ? renderQuiz() : renderFlashcards();
+}
+
+function renderReviewModes() {
+  return `
+    <div class="review-switch" aria-label="Chọn cách ôn tập">
+      <button class="review-switch-button ${state.reviewMode === "cards" ? "is-selected" : ""}" type="button" data-review-mode="cards" aria-pressed="${state.reviewMode === "cards"}">Flashcard</button>
+      <button class="review-switch-button ${state.reviewMode === "quiz" ? "is-selected" : ""}" type="button" data-review-mode="quiz" aria-pressed="${state.reviewMode === "quiz"}">Quiz</button>
+    </div>`;
+}
+
+function dueFlashcards() {
+  const now = Date.now();
+  return flashcards.filter((card) => !state.flashcardSchedule[card.id] || state.flashcardSchedule[card.id].dueAt <= now);
+}
+
+function renderFlashcards() {
+  const due = dueFlashcards();
+  const current = due.find((card) => card.id === state.flashcardId) || due[0];
+  const upcoming = flashcards
+    .map((card) => state.flashcardSchedule[card.id]?.dueAt)
+    .filter((dueAt) => Number.isFinite(dueAt) && dueAt > Date.now())
+    .sort((left, right) => left - right)[0];
+
+  if (!current) {
+    const nextDue = upcoming
+      ? new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(upcoming))
+      : "sau khi có thẻ được lên lịch";
+    return `
+      <div class="page">
+        <p class="eyebrow">Ôn tập chủ động</p>
+        <h1 class="page-title">Flashcard lặp lại ngắt quãng</h1>
+        <p class="page-intro">Các thẻ đã được ôn hôm nay. Thẻ tiếp theo dự kiến đến hạn: ${nextDue}.</p>
+        ${renderReviewModes()}
+        <section class="quiz-card quiz-result" aria-live="polite">
+          <div class="quiz-result-number">✓</div>
+          <p>Không còn thẻ đến hạn. Hãy quay lại sau để ôn theo khoảng cách đã lên lịch.</p>
+          <button class="button button-secondary" type="button" data-view="library">Đọc thêm bài học</button>
+        </section>
+      </div>`;
+  }
+
+  const cardIndex = due.findIndex((card) => card.id === current.id) + 1;
+  return `
+    <div class="page">
+      <p class="eyebrow">Ôn tập chủ động</p>
+      <h1 class="page-title">Flashcard lặp lại ngắt quãng</h1>
+      <p class="page-intro">Tự nhớ trước khi lật thẻ. “Cần ôn lại” sẽ đưa thẻ trở lại sớm; “Đã nhớ” sẽ tăng dần khoảng cách ôn.</p>
+      ${renderReviewModes()}
+      <section class="quiz-card" aria-labelledby="flashcard-prompt">
+        <div class="quiz-progress">
+          <span>Thẻ ${cardIndex} / ${due.length} đến hạn</span>
+          <span>${Object.keys(state.flashcardSchedule).length} / ${flashcards.length} đã có lịch ôn</span>
+        </div>
+        <div class="flashcard-face">
+          <p class="eyebrow">${state.flashcardFlipped ? "Gợi nhớ" : "Câu hỏi"}</p>
+          <h2 id="flashcard-prompt">${state.flashcardFlipped ? current.answer : current.prompt}</h2>
+        </div>
+        ${state.flashcardFlipped
+          ? `<div class="flashcard-actions">
+              <button class="button button-secondary" type="button" data-rate="again">Cần ôn lại · 10 phút</button>
+              <button class="button" type="button" data-rate="good">Đã nhớ · giãn cách</button>
+            </div>`
+          : `<button class="button" type="button" data-flip>Hiện đáp án</button>`}
+      </section>
+    </div>`;
+}
+
+function renderQuiz() {
+  if (state.quizFinished) {
+    return `
+      <div class="page">
+        <p class="eyebrow">Ôn tập chủ động</p>
+        <h1 class="page-title">Bạn đã hoàn thành lượt ôn</h1>
+        ${renderReviewModes()}
+        <section class="quiz-card quiz-result" aria-live="polite">
+          <p class="eyebrow">Kết quả</p>
+          <div class="quiz-result-number">${state.quizScore}/${quizQuestions.length}</div>
+          <p>Hãy xem lại các bài học và nguồn tham khảo để củng cố phần còn chưa chắc.</p>
+          <button class="button" type="button" data-restart-quiz>Làm lại bộ câu hỏi</button>
+        </section>
+      </div>`;
+  }
+
+  const question = quizQuestions[state.quizIndex];
+  const letters = ["A", "B", "C"];
+  const answers = question.answers.map((answer, index) => {
+    const selected = state.quizSelected !== null;
+    const correct = index === question.correct;
+    const className = selected && correct ? "is-correct" : selected && index === state.quizSelected ? "is-incorrect" : "";
+    return `
+      <button class="answer-option ${className}" type="button" data-answer="${index}" ${selected ? "disabled" : ""}>
+        <span class="answer-key">${letters[index]}</span><span>${answer}</span>
+      </button>`;
+  }).join("");
+  const feedback = state.quizSelected === null ? "" : `
+    <p class="quiz-feedback ${state.quizSelected === question.correct ? "is-correct" : "is-incorrect"}" role="status">
+      ${state.quizSelected === question.correct ? "Chính xác. " : "Chưa chính xác. "}${question.explanation}
+    </p>`;
+
+  return `
+    <div class="page">
+      <p class="eyebrow">Ôn tập chủ động</p>
+      <h1 class="page-title">Củng cố điều bạn đã học</h1>
+      <p class="page-intro">Câu hỏi giúp nhớ nguyên tắc và kiểm tra cách đọc nguồn — không dùng để tự chẩn đoán.</p>
+      ${renderReviewModes()}
+      <section class="quiz-card" aria-labelledby="quiz-question">
+        <div class="quiz-progress">
+          <span>Câu ${state.quizIndex + 1} / ${quizQuestions.length}</span>
+          <span>${state.quizScore} câu đúng</span>
+        </div>
+        <h2 id="quiz-question">${question.question}</h2>
+        <div class="answer-list">${answers}</div>
+        ${feedback}
+        <div class="quiz-footer">
+          <button class="button button-secondary" type="button" data-view="home">Thoát ôn tập</button>
+          ${state.quizSelected === null ? "" : `<button class="button" type="button" data-next-question>${state.quizIndex === quizQuestions.length - 1 ? "Xem kết quả" : "Câu tiếp theo →"}</button>`}
+        </div>
+      </section>
+    </div>`;
+}
+
+function resetQuiz() {
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.quizSelected = null;
+  state.quizFinished = false;
+}
+
+function bindViewEvents() {
+  viewContainer.querySelectorAll("[data-view]").forEach((button) => {
+    button.addEventListener("click", () => setView(button.dataset.view));
+  });
+
+  bindLessonButtons(viewContainer);
+
+  viewContainer.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.search = button.dataset.filter;
+      setView("library");
+    });
+  });
+
+  viewContainer.querySelectorAll("[data-complete]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const lessonId = button.dataset.complete;
+      state.completed = state.completed.includes(lessonId)
+        ? state.completed.filter((id) => id !== lessonId)
+        : [...state.completed, lessonId];
+      saveState();
+      render();
+    });
+  });
+
+  viewContainer.querySelectorAll("[data-review-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.reviewMode = button.dataset.reviewMode;
+      state.flashcardFlipped = false;
+      if (state.reviewMode === "quiz") resetQuiz();
+      saveState();
+      render();
+    });
+  });
+
+  const flipButton = viewContainer.querySelector("[data-flip]");
+  if (flipButton) {
+    flipButton.addEventListener("click", () => {
+      state.flashcardFlipped = true;
+      render();
+    });
+  }
+
+  viewContainer.querySelectorAll("[data-rate]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = dueFlashcards().find((item) => item.id === state.flashcardId) || dueFlashcards()[0];
+      if (!card) return;
+
+      const remembered = button.dataset.rate === "good";
+      const previousStreak = state.flashcardSchedule[card.id]?.streak || 0;
+      const nextStreak = remembered ? previousStreak + 1 : 0;
+      const intervalsInDays = [1, 3, 7, 14];
+      const delay = remembered
+        ? intervalsInDays[Math.min(nextStreak - 1, intervalsInDays.length - 1)] * 24 * 60 * 60 * 1000
+        : 10 * 60 * 1000;
+
+      state.flashcardSchedule[card.id] = { dueAt: Date.now() + delay, streak: nextStreak };
+      state.flashcardId = null;
+      state.flashcardFlipped = false;
+      saveState();
+      render();
+    });
+  });
+
+  const search = viewContainer.querySelector("[data-search]");
+  if (search) {
+    search.addEventListener("input", (event) => {
+      state.search = event.target.value;
+      const results = viewContainer.querySelector(".library-results");
+      const count = viewContainer.querySelector("[aria-live='polite']");
+      const filtered = getFilteredLessons();
+      results.innerHTML = renderLessonCards(filtered);
+      count.textContent = `${filtered.length} bài học`;
+      bindLessonButtons(results);
+    });
+  }
+
+  viewContainer.querySelectorAll("[data-answer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (state.quizSelected !== null) return;
+      state.quizSelected = Number(button.dataset.answer);
+      if (state.quizSelected === quizQuestions[state.quizIndex].correct) state.quizScore += 1;
+      render();
+    });
+  });
+
+  const nextButton = viewContainer.querySelector("[data-next-question]");
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      if (state.quizIndex === quizQuestions.length - 1) state.quizFinished = true;
+      else state.quizIndex += 1;
+      state.quizSelected = null;
+      render();
+    });
+  }
+
+  const restartButton = viewContainer.querySelector("[data-restart-quiz]");
+  if (restartButton) {
+    restartButton.addEventListener("click", () => {
+      resetQuiz();
+      render();
+    });
+  }
+}
+
+function bindLessonButtons(container) {
+  container.querySelectorAll("[data-lesson]").forEach((button) => {
+    button.addEventListener("click", () => setView("lesson", button.dataset.lesson));
+  });
+}
+
+document.querySelectorAll(".primary-nav [data-view], .brand[data-view]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    setView(button.dataset.view);
+  });
+});
+
+render();

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Lộ trình học chăm sóc da có dẫn nguồn, bài học ngắn và công cụ ôn tập.">
+    <title>SkinStudy — Học chăm sóc da có căn cứ</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Thanh bên">
+        <a class="brand" href="#" data-view="home" aria-label="SkinStudy, trang chủ">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>skin<span class="brand-light">study</span></span>
+        </a>
+
+        <p class="nav-label">Không gian học</p>
+        <nav class="primary-nav" aria-label="Điều hướng chính">
+          <button class="nav-item is-active" type="button" data-view="home" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Lộ trình
+          </button>
+          <button class="nav-item" type="button" data-view="library">
+            <span class="nav-icon" aria-hidden="true">⌕</span> Thư viện
+          </button>
+          <button class="nav-item" type="button" data-view="review">
+            <span class="nav-icon" aria-hidden="true">✳</span> Ôn tập
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="safety-card">
+            <span class="safety-icon" aria-hidden="true">+</span>
+            <p class="safety-title">Học để hiểu, không tự chẩn đoán</p>
+            <p>Thông tin trên ứng dụng không thay thế tư vấn của bác sĩ da liễu.</p>
+          </div>
+          <p class="sidebar-foot">Học chậm mà chắc, dựa trên nguồn đáng tin.</p>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Không gian học</span><span aria-hidden="true">/</span><strong id="current-section">Lộ trình</strong></div>
+          <div class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Học theo nhịp của bạn</div>
+        </header>
+        <div id="storage-warning" class="storage-warning" role="status" hidden>
+          Không thể lưu tiến độ trên trình duyệt này. Bạn vẫn có thể tiếp tục học trong phiên hiện tại.
+        </div>
+        <div id="view-container" aria-live="polite"></div>
+        <footer class="app-footer">
+          <span>SkinStudy · Phiên bản học tập</span>
+          <span>Nội dung sức khỏe cần được đọc cùng nguồn tham khảo.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

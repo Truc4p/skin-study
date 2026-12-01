@@ -35,9 +35,9 @@ The app contains bibliographic details and original topic summaries, not copied 
 
 ## Optional AI study tutor
 
-The “Gia sư AI” page uses the OpenAI Responses API through the local Python server. To enable it, set `OPENAI_API_KEY` in the server process environment before starting `python3 server.py`; `OPENAI_MODEL` is optional and defaults to `gpt-4.1-mini`. The API key stays on the server and is never placed in browser code. Without a key, the app clearly reports that the tutor is not configured.
+The “Gia sư AI” page uses Google's Gemini API through the local Python server. To enable it, create a Gemini API key in Google AI Studio and set `GEMINI_API_KEY` in the server process environment before starting `python3 server.py`; `GEMINI_MODEL` is optional and defaults to `gemini-3.8-flash`. The key stays on the server and is never placed in browser code. Without a key, the app clearly reports that the tutor is not configured.
 
-The learner must explicitly consent before sending a question. The question, selected course context, and up to six recent chat messages are sent to OpenAI; the app does not save the chat, and requests set `store: false`. Provider-side processing is still subject to OpenAI's current data-use and retention policies. Do not enter personally identifying details, private health information, or images. The tutor is for general study only—it must not diagnose, prescribe, recommend personal treatment, or provide procedural instructions/settings. Use the same-origin local server; opening `index.html` directly does not enable the AI endpoint.
+The learner must explicitly consent before sending a question. The question, selected course context, and up to six recent chat messages are sent to Google's Gemini API. SkinStudy does not save the chat; provider-side processing is subject to Google's current data-use and retention policies. Do not enter personally identifying details, private health information, or images. The tutor is for general study only—it must not diagnose, prescribe, recommend personal treatment, or provide procedural instructions/settings. Use the same-origin local server; opening `index.html` directly does not enable the AI endpoint.
 
 ## Project files
 

@@ -830,7 +830,7 @@ function assistantStatusMessage() {
     return `AI đã được cấu hình · ${studyAssistantStatus.model || "mô hình do quản trị viên chọn"}`;
   }
   if (studyAssistantStatus.error) return studyAssistantStatus.error;
-  return "AI chưa được cấu hình. Hãy xem README để thiết lập OPENAI_API_KEY trên máy chạy server.";
+  return "AI chưa được cấu hình. Hãy xem README để thiết lập GEMINI_API_KEY trên máy chạy server.";
 }
 
 function renderAssistantMessages() {
@@ -880,7 +880,7 @@ function renderStudyAssistant() {
       <section class="assistant-boundary" aria-label="Giới hạn và quyền riêng tư">
         <strong>Giới hạn an toàn</strong>
         <p>Không gửi ảnh, triệu chứng cá nhân, tên/địa chỉ, hồ sơ sức khỏe hoặc thông tin nhận dạng. Không dùng cho cấp cứu, chẩn đoán hay quyết định thuốc/thủ thuật. Nếu có vấn đề sức khỏe cá nhân, hãy trao đổi với bác sĩ da liễu hoặc nhân viên y tế phù hợp.</p>
-        <p>Khi đồng ý gửi câu hỏi, nội dung và tối đa 6 tin nhắn gần nhất cùng ngữ cảnh buổi học sẽ được gửi tới OpenAI để tạo câu trả lời. SkinStudy không lưu hội thoại; yêu cầu dùng chế độ không lưu phản hồi (store=false), nhưng việc xử lý vẫn tuân theo chính sách dữ liệu của nhà cung cấp.</p>
+        <p>Khi đồng ý gửi câu hỏi, nội dung và tối đa 6 tin nhắn gần nhất cùng ngữ cảnh buổi học sẽ được gửi tới Google Gemini API để tạo câu trả lời. SkinStudy không lưu hội thoại; việc xử lý dữ liệu vẫn tuân theo chính sách hiện hành của Google.</p>
       </section>
 
       <div class="assistant-status-row">
@@ -900,7 +900,7 @@ function renderStudyAssistant() {
         <form class="assistant-form" data-assistant-form>
           <label class="assistant-consent">
             <input type="checkbox" data-assistant-consent ${studyAssistantConsent ? "checked" : ""}>
-            <span>Tôi hiểu câu hỏi và một phần hội thoại sẽ được gửi tới OpenAI; tôi sẽ không nhập thông tin cá nhân hoặc nội dung sức khỏe riêng tư.</span>
+            <span>Tôi hiểu câu hỏi và một phần hội thoại sẽ được gửi tới Google Gemini API; tôi sẽ không nhập thông tin cá nhân hoặc nội dung sức khỏe riêng tư.</span>
           </label>
           <label class="assistant-input-label" for="assistant-question">Câu hỏi của bạn</label>
           <textarea id="assistant-question" data-assistant-input maxlength="1200" rows="3" placeholder="Ví dụ: Giải thích sự khác nhau giữa lớp sừng và hàng rào lipid..." ${studyAssistantPending ? "disabled" : ""}></textarea>
